@@ -2,12 +2,12 @@ export const registration = [
   {
     audience: 'Faculty and Research Scholars',
     fee: '₹2,500',
-    description: 'For faculty members and research scholars participating in the conference programme.',
+    description: 'Applicable to faculty members and research scholars.',
   },
   {
     audience: 'Industry Participants',
     fee: '₹3,000',
-    description: 'For industry participants joining the exchange between research and application.',
+    description: 'Applicable to participants from industry.',
   },
 ] as const;
 
