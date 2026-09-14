@@ -1,0 +1,1 @@
+export const speakers: Array<{ name: string; role: string }> = [];

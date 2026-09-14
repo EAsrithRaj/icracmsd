@@ -1,0 +1,1 @@
+export const accommodation: Array<{ title: string; description: string }> = [];
