@@ -1,0 +1,1 @@
+export const committees: Array<{ title: string; description: string }> = [];
