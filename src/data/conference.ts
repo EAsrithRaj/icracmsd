@@ -11,21 +11,21 @@ export const programmeOutcomes = [
   {
     number: '01',
     title: 'Awareness Towards Sustainable Development Goals (SDGs)',
-    description: 'Promote environmentally responsible scientific practice and the role of chemistry and materials science in a sustainable future.',
+    description: 'Consider the role of chemistry and materials science in environmentally responsible practice and the Sustainable Development Goals.',
   },
   {
     number: '02',
     title: 'Exchange of Recent Scientific Knowledge',
-    description: 'Create a global platform to discuss advances in chemical sciences, green chemistry, nanomaterials, functional materials, and sustainable technologies.',
+    description: 'Present and discuss recent work in chemical sciences, green chemistry, nanomaterials, functional materials and sustainable technologies.',
   },
   {
     number: '03',
     title: 'Promotion of Interdisciplinary Research',
-    description: 'Bring Chemistry, Materials Science, Environmental Science, and Engineering into conversation around energy, environment, and sustainable industry.',
+    description: 'Facilitate collaboration between researchers from chemistry, materials science, environmental science and engineering.',
   },
   {
     number: '04',
     title: 'Industry–Academia Interaction',
-    description: 'Strengthen collaboration for technology transfer, commercialization of research outcomes, and industrial problem-solving.',
+    description: 'Support interaction between academic and industrial research, including technology transfer and applied problem-solving.',
   },
 ] as const;
