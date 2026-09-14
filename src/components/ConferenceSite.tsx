@@ -175,10 +175,9 @@ function Hero() {
   </section>;
 }
 
-function SectionHeader({ eyebrow, title, description, className = '' }: { eyebrow: string; title: string; description?: string; className?: string }) {
+function SectionHeader({ eyebrow, description, className = '' }: { eyebrow: string; description?: string; className?: string }) {
   return <div className={`section-heading ${className}`.trim()}>
-    <span className="eyebrow">{eyebrow}</span>
-    <h2 className="display">{title}</h2>
+    <h2 className="section-title">{eyebrow}</h2>
     {description && <p>{description}</p>}
   </div>;
 }
