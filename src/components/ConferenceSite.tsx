@@ -14,7 +14,8 @@ import { registrationStatus } from '@/data/registration';
 import { researchAreas } from '@/data/research';
 import { speakers } from '@/data/speakers';
 
-const logoPath = '/assets/anurag-university-logo.png';
+import logoAsset from '@/assets/anurag-university-logo.png.asset.json';
+const logoPath = logoAsset.url;
 
 type Group = { label: string; items: { label: string; href: string }[] };
 const groups: Group[] = [
