@@ -88,8 +88,8 @@ function Header() {
       if (event.key !== 'Tab' || !mobileOpen || !panelRef.current) return;
       const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>('a, button'));
       if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -209,7 +209,7 @@ const researchIcons = [FlaskConical, Leaf, Atom, Layers3, Zap, Globe2, Zap, Laye
 function OutcomeCards() {
   return <div className="outcomes-grid">
     {programmeOutcomes.map((outcome, index) => {
-      const Icon = outcomeIcons[index];
+      const Icon = outcomeIcons[index % outcomeIcons.length]!;
       return <article className="outcome-card" key={outcome.number}>
         <div className="outcome-top"><span className="outcome-number">{outcome.number}</span><Icon size={21} strokeWidth={1.6} /></div>
         <h3>{outcome.title}</h3>
@@ -222,7 +222,7 @@ function OutcomeCards() {
 function ResearchAreaCards() {
   return <div className="research-area-grid">
     {researchAreas.map((area, index) => {
-      const Icon = researchIcons[index];
+      const Icon = researchIcons[index % researchIcons.length]!;
       return <article className="research-area-card" key={area.title}>
         <div className="research-area-icon"><Icon size={20} strokeWidth={1.6} /></div>
         <div><span className="research-area-number">0{index + 1}</span><h3>{area.title}</h3><p>{area.description}</p></div>
@@ -243,8 +243,8 @@ function ProgrammeTimeline({ day }: { day: typeof programme[number] }) {
 }
 
 export default function ConferenceSite() {
-  const [activeDay, setActiveDay] = useState(programme[0].id);
-  const selectedDay = programme.find((day) => day.id === activeDay) ?? programme[0];
+  const [activeDay, setActiveDay] = useState(programme[0]!.id);
+  const selectedDay = programme.find((day) => day.id === activeDay) ?? programme[0]!;
   return <div className="site-shell">
     <Header />
     <main>
