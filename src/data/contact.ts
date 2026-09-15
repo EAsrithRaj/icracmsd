@@ -1,4 +1,7 @@
+import { conferenceLeadership } from './committees';
+
 export const contact = {
-  configured: false,
-  label: 'Contact details will be published here.',
+  configured: true,
+  label: 'Conference contacts at Anurag University.',
+  people: conferenceLeadership,
 };
