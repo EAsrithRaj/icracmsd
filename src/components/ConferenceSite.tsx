@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, Atom, CalendarDays, ChevronDown, Clock3, ExternalLink, FlaskConical, Globe2, Layers3, Leaf, MapPin, Menu, Microscope, Orbit, Presentation, Search, UsersRound, X, Zap } from 'lucide-react';
 import { accommodation } from '@/data/accommodation';
 import { announcements } from '@/data/announcements';
-import { committees, conferenceLeadership } from '@/data/committees';
+import { committees } from '@/data/committees';
 import { publication } from '@/data/publication';
 import { conference, programmeOutcomes } from '@/data/conference';
 import { contact } from '@/data/contact';
