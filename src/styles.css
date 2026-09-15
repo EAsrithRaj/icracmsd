@@ -385,6 +385,11 @@ img { max-width: 100%; }
 .speaker-card .empty-mark { margin-bottom: 56px; }
 .speaker-card span { color: var(--ink-soft); font-size: .77rem; }
 .speaker-card strong { display: block; margin-top: 7px; font-family: var(--display); font-size: 1.35rem; font-weight: 500; }
+.speaker-group { margin-bottom: 34px; }
+.speaker-group > .eyebrow { display: block; margin-bottom: 14px; }
+.speaker-card { display: flex; flex-direction: column; }
+.speaker-portrait { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 20px; border: 1px solid var(--line); color: var(--ink-soft); }
+.speaker-card .speaker-org { margin-top: 6px; display: block; }
 
 .programme-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 54px; }
 .date-rail { border-left: 1px solid var(--line); }
