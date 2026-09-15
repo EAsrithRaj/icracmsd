@@ -278,7 +278,19 @@ export default function ConferenceSite() {
           <ResearchAreaCards />
         </div>
       </section>
-      <section className="section" id="speakers"><div className="container"><SectionHeader eyebrow="Speakers" />{speakers.length ? <div className="speaker-grid">{speakers.map((speaker) => <article className="speaker-card" key={speaker.name}><strong>{speaker.name}</strong><span>{speaker.role}</span></article>)}</div> : <EmptyState title="To be announced" description="Keynote and invited speaker details will be updated once confirmed." icon={<Microscope />} />}</div></section>
+      <section className="section" id="speakers"><div className="container"><SectionHeader eyebrow="Speakers" />{speakers.length ? speakerGroups.map((group) => {
+        const people = speakers.filter((speaker) => speaker.status === group.status);
+        if (!people.length) return null;
+        return <div className="speaker-group" key={group.status}>
+          <span className="eyebrow">{group.label}</span>
+          <div className="speaker-grid">{people.map((speaker) => <article className="speaker-card" key={speaker.name}>
+            <div className="speaker-portrait" aria-hidden="true"><Microscope size={22} strokeWidth={1.5} /></div>
+            <strong>{speaker.name}</strong>
+            <span>{speaker.role}</span>
+            <span className="speaker-org">{speaker.organisation}</span>
+          </article>)}</div>
+        </div>;
+      }) : <EmptyState title="To be announced" description="Keynote and invited speaker details will be updated once confirmed." icon={<Microscope />} />}</div></section>
       <section className="section tinted programme-section" id="programme"><div className="container"><SectionHeader eyebrow="Programme" /><div className="programme-tabs" role="tablist" aria-label="Conference programme days">{programme.map((day) => <button key={day.id} type="button" role="tab" aria-selected={activeDay === day.id} className={activeDay === day.id ? 'is-active' : ''} onClick={() => setActiveDay(day.id)}><span>{day.label}</span><strong>{day.date}</strong></button>)}</div><ProgrammeTimeline day={selectedDay} /></div></section>
       <section className="section dates-section" id="dates"><div className="container"><SectionHeader eyebrow="Important dates" /><div className="confirmed-dates">{dates.confirmed.map((item) => {
         const [dayNumber, month, year] = item.date.split(' ');
