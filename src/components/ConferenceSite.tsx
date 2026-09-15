@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, Atom, CalendarDays, ChevronDown, Clock3, ExternalLink, FlaskConical, Globe2, Layers3, Leaf, MapPin, Menu, Microscope, Orbit, Presentation, Search, UsersRound, X, Zap } from 'lucide-react';
 import { accommodation } from '@/data/accommodation';
 import { announcements } from '@/data/announcements';
-import { committees } from '@/data/committees';
+import { committees, conferenceLeadership } from '@/data/committees';
+import { publication } from '@/data/publication';
 import { conference, programmeOutcomes } from '@/data/conference';
 import { contact } from '@/data/contact';
 import { dates } from '@/data/dates';
@@ -12,7 +13,7 @@ import { programme } from '@/data/programme';
 import { registration } from '@/data/registration';
 import { registrationStatus } from '@/data/registration';
 import { researchAreas } from '@/data/research';
-import { speakers } from '@/data/speakers';
+import { speakers, speakerGroups } from '@/data/speakers';
 
 import logoAsset from '@/assets/anurag-university-logo.png.asset.json';
 const logoPath = logoAsset.url;
