@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, Atom, CalendarDays, ChevronDown, Clock3, ExternalLink, FlaskConical, Globe2, Layers3, Leaf, MapPin, Menu, Microscope, Orbit, Presentation, Search, UsersRound, X, Zap } from 'lucide-react';
 import { accommodation } from '@/data/accommodation';
 import { announcements } from '@/data/announcements';
-import { committees } from '@/data/committees';
+import { committeeGroups } from '@/data/committees';
 import { publication } from '@/data/publication';
 import { conference, programmeOutcomes } from '@/data/conference';
 import { contact } from '@/data/contact';
@@ -259,9 +259,19 @@ export default function ConferenceSite() {
               <p className="about-copy about-copy--small">The conference treats environmental stewardship as an integral part of chemical research and gives particular attention to the path from laboratory results to scalable industrial application. Participation from industry alongside academic researchers is intended to support interdisciplinary work and technology transfer.</p>
             </div>
             <aside className="about-facts" aria-label="Conference details">
-              <div className="about-fact about-fact--date"><strong>18–19</strong><span>December</span><span>2026</span></div>
-              <div className="about-fact"><span className="about-fact-label">Venue</span><strong className="about-fact-value">Anurag University</strong><span>Hyderabad, Telangana, India</span></div>
-              <div className="about-fact"><span className="about-fact-label">Organised by</span><strong className="about-fact-value">Department of Chemistry</strong><span>Anurag University</span></div>
+              <div className="about-fact about-fact--date">
+                <strong>18–19</strong>
+                <span className="about-fact-month">December</span>
+                <span className="about-fact-year">2026</span>
+              </div>
+              <div className="about-fact">
+                <span className="about-fact-label">Venue</span>
+                <span className="about-fact-value">Anurag University, Hyderabad, Telangana, India</span>
+              </div>
+              <div className="about-fact">
+                <span className="about-fact-label">Organised by</span>
+                <span className="about-fact-value">Department of Chemistry, Anurag University</span>
+              </div>
             </aside>
           </div>
         </div>
