@@ -433,19 +433,29 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-@media (min-width: 1024px) and (max-width: 1160px) {
+@media (min-width: 800px) and (max-width: 1160px) {
   .container, .hero-inner { width: min(100% - 32px, 1180px); }
-  .nav-inner { gap: 12px; }
-  .brand { min-width: 255px; }
-  .brand img { width: 90px; }
+  .nav-inner { gap: 10px; }
+  .brand { min-width: auto; flex-shrink: 0; }
+  .brand img { width: 82px; }
   .brand-conference span { display: none; }
-  .desktop-nav { gap: 1px; }
-  .nav-link, .nav-menu > button { padding: 8px 7px; font-size: .7rem; }
-  .register-button { padding: 10px 12px; font-size: .7rem; }
+  .desktop-nav { gap: 0; flex-wrap: nowrap; }
+  .nav-link, .nav-menu > button { padding: 7px 5px; font-size: .66rem; }
+  .register-button { padding: 9px 10px; font-size: .66rem; white-space: nowrap; }
+  .dropdown { min-width: 172px; }
 }
-@media (max-width: 1023px) {
+@media (min-width: 800px) and (max-width: 900px) {
+  .brand img { width: 66px; }
+  .brand-rule { display: none; }
+  .nav-link, .nav-menu > button { padding: 6px 4px; font-size: .62rem; }
+  .nav-menu > button svg { width: 11px; height: 11px; }
+  .register-button { padding: 8px 9px; font-size: .62rem; }
+}
+@media (max-width: 799px) {
   .desktop-nav { display: none; }
   .mobile-toggle { display: block; }
+}
+@media (max-width: 1023px) {
   .hero-inner { grid-template-columns: 1fr; gap: 24px; }
   .hero-visual { min-height: 220px; }
   .orbital { width: 230px; }
