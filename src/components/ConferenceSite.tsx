@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowRight, Atom, CalendarDays, ChevronDown, Clock3, ExternalLink, FlaskConical, Globe2, Layers3, Leaf, MapPin, Menu, Microscope, Orbit, Presentation, Search, UsersRound, X, Zap } from 'lucide-react';
 import { accommodation } from '@/data/accommodation';
 import { announcements } from '@/data/announcements';
-import { committees } from '@/data/committees';
+import { committeeGroups } from '@/data/committees';
 import { publication } from '@/data/publication';
 import { conference, programmeOutcomes } from '@/data/conference';
 import { contact } from '@/data/contact';
@@ -259,9 +259,19 @@ export default function ConferenceSite() {
               <p className="about-copy about-copy--small">The conference treats environmental stewardship as an integral part of chemical research and gives particular attention to the path from laboratory results to scalable industrial application. Participation from industry alongside academic researchers is intended to support interdisciplinary work and technology transfer.</p>
             </div>
             <aside className="about-facts" aria-label="Conference details">
-              <div className="about-fact about-fact--date"><strong>18–19</strong><span>December</span><span>2026</span></div>
-              <div className="about-fact"><span className="about-fact-label">Venue</span><strong className="about-fact-value">Anurag University</strong><span>Hyderabad, Telangana, India</span></div>
-              <div className="about-fact"><span className="about-fact-label">Organised by</span><strong className="about-fact-value">Department of Chemistry</strong><span>Anurag University</span></div>
+              <div className="about-fact about-fact--date">
+                <strong>18–19</strong>
+                <span className="about-fact-month">December</span>
+                <span className="about-fact-year">2026</span>
+              </div>
+              <div className="about-fact">
+                <span className="about-fact-label">Venue</span>
+                <span className="about-fact-value">Anurag University, Hyderabad, Telangana, India</span>
+              </div>
+              <div className="about-fact">
+                <span className="about-fact-label">Organised by</span>
+                <span className="about-fact-value">Department of Chemistry, Anurag University</span>
+              </div>
             </aside>
           </div>
         </div>
@@ -283,30 +293,33 @@ export default function ConferenceSite() {
         if (!people.length) return null;
         return <div className="speaker-group" key={group.status}>
           <span className="eyebrow">{group.label}</span>
-          <div className="speaker-grid">{people.map((speaker) => <article className="speaker-card" key={speaker.name}>
+          <div className="speaker-grid">{people.map((speaker) => <article className={`speaker-card${group.status === 'Keynote Speaker' ? ' speaker-card--keynote' : ''}`} key={speaker.name}>
             <div className="speaker-portrait" aria-hidden="true"><Microscope size={22} strokeWidth={1.5} /></div>
             <strong>{speaker.name}</strong>
-            <span>{speaker.role}</span>
-            <span className="speaker-org">{speaker.organisation}</span>
+            {speaker.role && <span>{speaker.role}</span>}
+            {speaker.organisation.map((line) => <span className="speaker-org" key={line}>{line}</span>)}
           </article>)}</div>
         </div>;
       }) : <EmptyState title="To be announced" description="Keynote and invited speaker details will be updated once confirmed." icon={<Microscope />} />}</div></section>
       <section className="section tinted programme-section" id="programme"><div className="container"><SectionHeader eyebrow="Programme" /><div className="programme-tabs" role="tablist" aria-label="Conference programme days">{programme.map((day) => <button key={day.id} type="button" role="tab" aria-selected={activeDay === day.id} className={activeDay === day.id ? 'is-active' : ''} onClick={() => setActiveDay(day.id)}><span>{day.label}</span><strong>{day.date}</strong></button>)}</div><ProgrammeTimeline day={selectedDay} /></div></section>
-      <section className="section dates-section" id="dates"><div className="container"><SectionHeader eyebrow="Important dates" /><div className="confirmed-dates">{dates.confirmed.map((item) => {
-        const [dayNumber, month, year] = item.date.split(' ');
-        return <article className="date-card" key={item.date}>
-          <span className="date-card-day">{dayNumber}</span>
-          <div className="date-card-meta"><span>{month}</span><span>{year}</span></div>
-          <h3>{item.label}</h3>
-        </article>;
-      })}</div><p className="dates-note">Additional submission and registration dates will be announced.</p></div></section>
-      <section className="section submission-section" id="submission"><div className="container"><div className="submission-band"><div><span className="eyebrow">Call for papers</span><p className="submission-lede">Researchers and participants are invited to contribute to the conference through oral and poster presentations.</p><div className="presentation-list"><span><Presentation size={15} /> Oral presentation</span><span><Layers3 size={15} /> Poster presentation</span></div></div><div className="submission-actions"><SafeLink href={links.submit} className="button-primary" onUnavailable="Submission link to be announced">Submit abstract <ArrowRight size={15} /></SafeLink><SafeLink href={links.abstractTemplate} className="button-outline button-outline--dark" onUnavailable="Abstract template to be announced">Download abstract template <ExternalLink size={14} /></SafeLink><span className="safe-note">Submission instructions and deadlines will be updated once confirmed.</span></div></div></div></section>
-      <section className="section registration-section" id="registration"><div className="container"><SectionHeader eyebrow="Registration" /><div className="registration-grid">{registration.map((item) => <article className="registration-card" key={item.audience}><div className="registration-card-top"><span>Participant category</span><span className="registration-status">{registrationStatus === 'unknown' ? 'To be announced' : registrationStatus}</span></div><h3>{item.audience}</h3><strong>{item.fee}<span className="registration-fee-label">Registration fee</span></strong><p>{item.description}</p><SafeLink href={links.registration} className="button-primary registration-cta" onUnavailable="Registration link to be announced">Register <ArrowRight size={15} /></SafeLink></article>)}</div><div className="registration-info"><div className="registration-info-mark"><Clock3 size={18} /></div><div><span className="eyebrow">Registration information</span><p>Detailed registration and payment instructions will be updated once finalized.</p></div></div><div className="publication-preview" id="publication"><div className="publication-preview-mark"><Orbit size={24} /></div><div><span className="eyebrow">Publication</span><h3>{publication.statement}</h3></div><ArrowRight size={18} /></div></div></section>
-      <section className="section" id="committees"><div className="container"><SectionHeader eyebrow="Committees" />{committees.length ? <div className="two-col">{committees.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div> : <EmptyState title="To be announced" description="Committee details will be updated once confirmed." icon={<Microscope />} />}</div></section>
+      <section className="section dates-section" id="dates"><div className="container"><SectionHeader eyebrow="Important dates" /><div className="confirmed-dates">{dates.confirmed.map((item) => <article className="date-card" key={item.label}>
+        <span className="date-card-day">{item.day}</span>
+        <div className="date-card-meta"><span>{item.month}</span><span>{item.year}</span></div>
+        <h3>{item.label}</h3>
+      </article>)}</div></div></section>
+      <section className="section submission-section" id="submission"><div className="container"><div className="submission-band"><div><span className="eyebrow">Call for papers</span><p className="submission-lede">Researchers and participants are invited to contribute to the conference through oral and poster presentations.</p><div className="presentation-list"><span><Presentation size={15} /> Oral presentation</span><span><Layers3 size={15} /> Poster presentation</span></div></div><div className="submission-actions"><SafeLink href={links.submit} className="button-primary" onUnavailable="Submission link to be announced">Submit abstract <ArrowRight size={15} /></SafeLink><SafeLink href={links.abstractTemplate} className="button-outline button-outline--dark" onUnavailable="Abstract template to be announced">Abstract template <ExternalLink size={14} /></SafeLink><span className="safe-note">Submission instructions and deadlines will be updated once confirmed.</span></div></div></div></section>
+      <section className="section registration-section" id="registration"><div className="container"><SectionHeader eyebrow="Registration" /><div className="registration-grid">{registration.map((item) => <article className="registration-card" key={item.audience}><div className="registration-card-top"><span>Participant category</span><span className="registration-status">{registrationStatus === 'unknown' ? 'To be announced' : registrationStatus}</span></div><h3>{item.audience}</h3><strong>{item.fee}<span className="registration-fee-label">Registration fee</span></strong><p>{item.description}</p><SafeLink href={links.registration} className="button-primary registration-cta" onUnavailable="Registration link to be announced">Register <ArrowRight size={15} /></SafeLink></article>)}</div><div className="registration-info"><div className="registration-info-mark"><Clock3 size={18} /></div><div><span className="eyebrow">Registration information</span><p>Detailed registration and payment instructions will be updated once finalized.</p></div></div><div className="publication-preview" id="publication"><div className="publication-preview-mark"><Orbit size={24} /></div><div><span className="eyebrow">Publication</span><p className="publication-lead">{publication.lead}</p><h3>{publication.journal}</h3><p className="publication-issn">{publication.issn}</p></div></div></div></section>
+      <section className="section committee-section" id="committees"><div className="container"><SectionHeader eyebrow="Committee" />{committeeGroups.map((group) => <div className="committee-group" key={group.id}>
+        <span className="eyebrow">{group.label}</span>
+        <div className={`committee-list committee-list--${group.variant}`}>{group.members.map((member) => <article className="committee-person" key={`${group.id}-${member.name}`}>
+          <strong>{member.name}</strong>
+          {member.affiliation && <span>{member.affiliation}</span>}
+        </article>)}</div>
+      </div>)}</div></section>
       <section className="section tinted" id="university"><div className="container"><SectionHeader eyebrow="Host university" /><div className="two-col"><div className="info-card"><h3>Anurag University</h3><p>{conference.location}. ICRACMSD-2026 is hosted on the university campus.</p></div><div className="info-card"><img src={logoPath} alt="Anurag University logo" loading="lazy" style={{ width: 'min(100%, 280px)', height: 'auto' }} /><p style={{ marginTop: 24 }}>Organised by the Department of Chemistry, Anurag University.</p></div></div></div></section>
       <section className="section" id="chemistry"><div className="container"><SectionHeader eyebrow="Department of Chemistry" /><div className="two-col"><div className="info-card"><h3>Organising department</h3><p>The Department of Chemistry, Anurag University organises the International Conference on Recent Advances in Chemical Science, Materials for Sustainable Development.</p></div><EmptyState title="To be announced" description="Further department details will be updated once confirmed." icon={<Microscope />} /></div></div></section>
       <section className="section tinted" id="gallery"><div className="container"><SectionHeader eyebrow="Gallery" />{gallery.length ? <div className="speaker-grid">{gallery.map((item) => <img key={item.src} src={item.src} alt={item.alt} loading="lazy" />)}</div> : <EmptyState title="To be announced" description="Conference images will be published here." icon={<Search />} />}</div></section>
-      <section className="section" id="accommodation"><div className="container"><SectionHeader eyebrow="Accommodation" />{accommodation.length ? <div className="two-col">{accommodation.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div> : <EmptyState title="To be announced" description="Accommodation details will be updated once arrangements are confirmed." icon={<MapPin />} />}</div></section>
+      <section className="section" id="accommodation"><div className="container"><SectionHeader eyebrow="Accommodation" />{accommodation.length ? <div className="two-col">{accommodation.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</article>)}</div> : <EmptyState title="To be announced" description="Accommodation details will be updated once arrangements are confirmed." icon={<MapPin />} />}</div></section>
       <section className="section tinted" id="venue"><div className="container"><div className="location-band"><div className="location-copy"><span className="eyebrow">Venue</span><h3>Anurag University</h3><p>Hyderabad, Telangana, India</p><p style={{ marginTop: 14, fontSize: '.76rem' }}>Detailed venue information will be updated once confirmed.</p></div><div className="location-placeholder" aria-label="Abstract venue placeholder"><span className="location-label">Hyderabad · Telangana · India</span></div></div></div></section>
       <section className="section" id="contact"><div className="container"><SectionHeader eyebrow="Contact" description={contact.label} /><div className="two-col">{contact.people.map((person) => <article className="info-card" key={person.name}><span className="eyebrow">{person.role}</span><h3>{person.name}</h3><p>{person.affiliation}</p>{person.phone && <p><a href={`tel:+91${person.phone}`}>{person.phone}</a></p>}</article>)}</div></div></section>
     </main>

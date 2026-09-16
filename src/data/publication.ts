@@ -1,3 +1,5 @@
 export const publication = {
-  statement: 'All accepted articles will be published in the WoS-indexed Journal of Polymer & Composites.',
+  lead: 'All accepted articles will be published in the WoS-indexed Journal.',
+  journal: 'Journal of Polymer & Composites',
+  issn: 'ISSN 2321-2810',
 };
