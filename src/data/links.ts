@@ -1,9 +1,12 @@
 export const links = {
-  register: '#registration',
-  submit: '',
-  registration: '',
-  abstractTemplate: 'https://journals.stmjournals.com/ifa/JOPC/#-for',
+  registration: 'https://forms.gle/zR4uTobiaUTCcjsk7',
+  register: 'https://forms.gle/zR4uTobiaUTCcjsk7',
+  manuscriptSubmission: 'https://forms.gle/iTyY1YVZMc9GLCzm7',
+  submit: 'https://forms.gle/iTyY1YVZMc9GLCzm7',
+  abstractTemplateJoPC: 'https://journals.stmjournals.com/ifa/JOPC/#-for',
+  abstractTemplateAJC: 'https://asianpubs.org/index.php/ajchem/writing-Articles',
   university: '#university',
   chemistry: '#chemistry',
   venue: '#venue',
 };
+

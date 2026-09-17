@@ -23,7 +23,7 @@ const groups: Group[] = [
   { label: 'About', items: [{ label: 'About ICRACMSD', href: '#about' }, { label: 'Research focus', href: '#research' }, { label: 'University', href: '#university' }, { label: 'Chemistry', href: '#chemistry' }] },
   { label: 'Speakers', items: [{ label: 'Keynote Speakers', href: '#speakers' }, { label: 'Invited Speakers', href: '#speakers' }, { label: 'Committee', href: '#committees' }] },
   { label: 'Conference', items: [{ label: 'Research Areas', href: '#research' }, { label: 'Programme', href: '#programme' }, { label: 'Important Dates', href: '#dates' }, { label: 'Call for Papers / Submission', href: '#submission' }, { label: 'Publication', href: '#publication' }] },
-  { label: 'Participate', items: [{ label: 'Registration', href: '#registration' }, { label: 'Abstract Submission', href: '#submission' }] },
+  { label: 'Participate', items: [{ label: 'Registration', href: '#registration' }, { label: 'Manuscript Submission', href: '#submission' }] },
   { label: 'Info', items: [{ label: 'About Anurag University', href: '#university' }, { label: 'Department of Chemistry', href: '#chemistry' }, { label: 'Gallery', href: '#gallery' }, { label: 'Accommodation', href: '#accommodation' }, { label: 'Venue', href: '#venue' }] },
 ];
 
@@ -61,16 +61,16 @@ function Countdown({ className = '' }: { className?: string }) {
   };
   const status = state === 'before' ? 'Conference Begins In' : state === 'during' ? 'Conference Is Live' : 'ICRACMSD-2026 Has Concluded';
   return <div className={`countdown-panel ${className}`.trim()} aria-label="Conference countdown">
-        <div>
-          <span className="eyebrow">Event clock · {dates.timezone}</span>
-          <h3>{status}</h3>
-          <p>{state === 'before' ? dates.displayStart : state === 'during' ? `Concludes ${dates.displayEnd}` : `${conference.dates} · Anurag University`}</p>
-          <span className="countdown-status" data-testid="status-countdown">{state === 'before' ? 'Upcoming' : state === 'during' ? 'Live window' : 'Past event'}</span>
-        </div>
-        <div className="countdown-grid" aria-live="polite" data-testid="countdown-values">
-          {Object.entries(units).map(([label, value]) => <div className="time-box" key={label}><span className="time-value">{String(value).padStart(2, '0')}</span><span className="time-label">{label}</span></div>)}
-        </div>
-      </div>;
+    <div>
+      <span className="eyebrow">Event clock · {dates.timezone}</span>
+      <h3>{status}</h3>
+      <p>{state === 'before' ? dates.displayStart : state === 'during' ? `Concludes ${dates.displayEnd}` : `${conference.dates} · Anurag University`}</p>
+      <span className="countdown-status" data-testid="status-countdown">{state === 'before' ? 'Upcoming' : state === 'during' ? 'Live window' : 'Past event'}</span>
+    </div>
+    <div className="countdown-grid" aria-live="polite" data-testid="countdown-values">
+      {Object.entries(units).map(([label, value]) => <div className="time-box" key={label}><span className="time-value">{String(value).padStart(2, '0')}</span><span className="time-label">{label}</span></div>)}
+    </div>
+  </div>;
 }
 
 function Header() {
@@ -133,7 +133,7 @@ function Header() {
             {open === group.label && <div className="dropdown" role="menu">{group.items.map((item) => <a href={item.href} role="menuitem" key={item.href} onClick={(e) => { e.preventDefault(); choose(item.href); }}>{item.label}</a>)}</div>}
           </div>)}
           <a className="nav-link" href="#contact" onClick={(e) => { e.preventDefault(); choose('#contact'); }} data-testid="link-contact">Contact</a>
-          <a className="register-button" href={links.register} onClick={(e) => { e.preventDefault(); choose(links.register); }} data-testid="link-register">Register now <ArrowRight size={14} /></a>
+          <a className="register-button" href={links.registration} target="_blank" rel="noopener noreferrer" data-testid="link-register">Register now <ArrowRight size={14} /></a>
         </nav>
         <button className="mobile-toggle" type="button" aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)} data-testid="button-mobile-menu">{mobileOpen ? <X /> : <Menu />}</button>
       </div>
@@ -145,7 +145,7 @@ function Header() {
         {mobileGroup === group.label && <div className="mobile-subnav">{group.items.map((item) => <a href={item.href} key={item.href} onClick={(e) => { e.preventDefault(); choose(item.href); }}>{item.label}</a>)}</div>}
       </div>)}
       <a href="#contact" onClick={(e) => { e.preventDefault(); choose('#contact'); }}>Contact</a>
-      <a className="register-button" href="#registration" onClick={(e) => { e.preventDefault(); choose('#registration'); }}>Register now <ArrowRight size={14} /></a>
+      <a className="register-button" href={links.registration} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>Register now <ArrowRight size={14} /></a>
     </div>}
   </>;
 }
@@ -163,8 +163,8 @@ function Hero() {
         </div>
         <Countdown className="countdown-panel--hero" />
         <div className="hero-actions">
-          <a className="button-primary" href="#registration" onClick={(e) => { e.preventDefault(); goTo(links.register); }} data-testid="button-hero-register">Register now <ArrowRight size={15} /></a>
-           <a className="button-outline" href="#submission" onClick={(e) => { e.preventDefault(); goTo('#submission'); }} data-testid="button-hero-submit">Submit abstract <ArrowRight size={15} /></a>
+          <a className="button-primary" href={links.registration} target="_blank" rel="noopener noreferrer" data-testid="button-hero-register">Register now <ArrowRight size={15} /></a>
+          <a className="button-outline" href={links.manuscriptSubmission} target="_blank" rel="noopener noreferrer" data-testid="button-hero-submit">Submit manuscript <ArrowRight size={15} /></a>
         </div>
       </div>
       <div className="hero-visual" aria-label="Abstract orbital scientific illustration">
@@ -183,13 +183,29 @@ function SectionHeader({ eyebrow, description, className = '' }: { eyebrow: stri
   </div>;
 }
 
-function SafeLink({ href, children, className, onUnavailable }: { href: string; children: ReactNode; className: string; onUnavailable?: string }) {
+function SafeLink({
+  href,
+  children,
+  className,
+  onUnavailable,
+  'data-testid': testId,
+}: {
+  href: string;
+  children: ReactNode;
+  className: string;
+  onUnavailable?: string;
+  'data-testid'?: string;
+}) {
   const [notice, setNotice] = useState(false);
   const available = Boolean(href.trim());
+  const isExternal = available && (href.startsWith('http://') || href.startsWith('https://'));
   return <a
     className={`${className}${available ? '' : ' is-unavailable'}`}
     href={available ? href : '#'}
+    target={isExternal ? '_blank' : undefined}
+    rel={isExternal ? 'noopener noreferrer' : undefined}
     aria-disabled={!available}
+    data-testid={testId}
     onClick={(event) => {
       if (!available) {
         event.preventDefault();
@@ -233,12 +249,11 @@ function ResearchAreaCards() {
 }
 
 function ProgrammeTimeline({ day }: { day: typeof programme[number] }) {
-  return <div className="programme-timeline" aria-label={`${day.label} programme`}>
-    <div className="programme-table-head"><span>Time</span><span>Session</span><span>Type</span></div>
-    {day.items.map((item, index) => <article className={`programme-row programme-row--${item.kind}`} key={`${item.time}-${item.title}-${index}`}>
+  return <div className="programme-timeline programme-timeline--simple" aria-label={`${day.label} programme`}>
+    <div className="programme-table-head"><span>Time</span><span>Session</span></div>
+    {day.items.map((item, index) => <article className="programme-row" key={`${item.time}-${item.title}-${index}`}>
       <time>{item.time}</time>
       <div className="programme-session"><span className="programme-dot" aria-hidden="true" /><h3>{item.title}</h3></div>
-      <span className="programme-kind">{item.kind === 'opening' ? 'Opening' : item.kind === 'certificates' ? 'Closing' : item.kind}</span>
     </article>)}
   </div>;
 }
@@ -260,16 +275,16 @@ export default function ConferenceSite() {
             </div>
             <aside className="about-facts" aria-label="Conference details">
               <div className="about-fact about-fact--date">
-                <strong>18–19</strong>
+                <strong>18–19 </strong>
                 <span className="about-fact-month">December</span>
                 <span className="about-fact-year">2026</span>
               </div>
               <div className="about-fact">
-                <span className="about-fact-label">Venue</span>
+                <span className="about-fact-label">Venue:</span>
                 <span className="about-fact-value">Anurag University, Hyderabad, Telangana, India</span>
               </div>
               <div className="about-fact">
-                <span className="about-fact-label">Organised by</span>
+                <span className="about-fact-label">Organised by </span>
                 <span className="about-fact-value">Department of Chemistry, Anurag University</span>
               </div>
             </aside>
@@ -293,7 +308,7 @@ export default function ConferenceSite() {
         if (!people.length) return null;
         return <div className="speaker-group" key={group.status}>
           <span className="eyebrow">{group.label}</span>
-          <div className="speaker-grid">{people.map((speaker) => <article className={`speaker-card${group.status === 'Keynote Speaker' ? ' speaker-card--keynote' : ''}`} key={speaker.name}>
+          <div className="speaker-grid">{people.map((speaker) => <article className={`speaker-card${group.status === 'Speaker' ? ' speaker-card--keynote' : ''}`} key={speaker.name}>
             <div className="speaker-portrait" aria-hidden="true"><Microscope size={22} strokeWidth={1.5} /></div>
             <strong>{speaker.name}</strong>
             {speaker.role && <span>{speaker.role}</span>}
@@ -307,8 +322,8 @@ export default function ConferenceSite() {
         <div className="date-card-meta"><span>{item.month}</span><span>{item.year}</span></div>
         <h3>{item.label}</h3>
       </article>)}</div></div></section>
-      <section className="section submission-section" id="submission"><div className="container"><div className="submission-band"><div><span className="eyebrow">Call for papers</span><p className="submission-lede">Researchers and participants are invited to contribute to the conference through oral and poster presentations.</p><div className="presentation-list"><span><Presentation size={15} /> Oral presentation</span><span><Layers3 size={15} /> Poster presentation</span></div></div><div className="submission-actions"><SafeLink href={links.submit} className="button-primary" onUnavailable="Submission link to be announced">Submit abstract <ArrowRight size={15} /></SafeLink><SafeLink href={links.abstractTemplate} className="button-outline button-outline--dark" onUnavailable="Abstract template to be announced">Abstract template <ExternalLink size={14} /></SafeLink><span className="safe-note">Submission instructions and deadlines will be updated once confirmed.</span></div></div></div></section>
-      <section className="section registration-section" id="registration"><div className="container"><SectionHeader eyebrow="Registration" /><div className="registration-grid">{registration.map((item) => <article className="registration-card" key={item.audience}><div className="registration-card-top"><span>Participant category</span><span className="registration-status">{registrationStatus === 'unknown' ? 'To be announced' : registrationStatus}</span></div><h3>{item.audience}</h3><strong>{item.fee}<span className="registration-fee-label">Registration fee</span></strong><p>{item.description}</p><SafeLink href={links.registration} className="button-primary registration-cta" onUnavailable="Registration link to be announced">Register <ArrowRight size={15} /></SafeLink></article>)}</div><div className="registration-info"><div className="registration-info-mark"><Clock3 size={18} /></div><div><span className="eyebrow">Registration information</span><p>Detailed registration and payment instructions will be updated once finalized.</p></div></div><div className="publication-preview" id="publication"><div className="publication-preview-mark"><Orbit size={24} /></div><div><span className="eyebrow">Publication</span><p className="publication-lead">{publication.lead}</p><h3>{publication.journal}</h3><p className="publication-issn">{publication.issn}</p></div></div></div></section>
+      <section className="section submission-section" id="submission"><div className="container"><div className="submission-band"><div><span className="eyebrow">Call for papers</span><p className="submission-lede">Researchers and participants are invited to contribute to the conference through oral and poster presentations.</p><div className="presentation-list"><span><Presentation size={15} /> Oral presentation</span><span><Layers3 size={15} /> Poster presentation</span></div></div><div className="submission-actions"><SafeLink href={links.manuscriptSubmission} className="button-primary" onUnavailable="Submission link to be announced" data-testid="button-submit-manuscript">Submit manuscript <ArrowRight size={15} /></SafeLink><span className="submission-templates-label">ABSTRACT TEMPLATES</span><div className="abstract-templates-group"><SafeLink href={links.abstractTemplateJoPC} className="button-outline button-outline--dark" onUnavailable="Abstract template to be announced" data-testid="button-abstract-template-jopc">Abstract template — JoPC <ExternalLink size={14} /></SafeLink><SafeLink href={links.abstractTemplateAJC} className="button-outline button-outline--dark" onUnavailable="Abstract template to be announced" data-testid="button-abstract-template-ajc">Abstract template — AJC <ExternalLink size={14} /></SafeLink></div><span className="safe-note">Submission instructions and deadlines will be updated once confirmed.</span></div></div></div></section>
+      <section className="section registration-section" id="registration"><div className="container"><SectionHeader eyebrow="Registration" /><div className="registration-grid">{registration.map((item) => <article className="registration-card" key={item.audience}><div className="registration-card-top"><span>Participant category</span><span className="registration-status">{registrationStatus === 'open' ? 'Registration open' : registrationStatus === 'unknown' ? 'To be announced' : registrationStatus}</span></div><h3>{item.audience}</h3><strong>{item.fee}<span className="registration-fee-label">Registration fee</span></strong><p>{item.description}</p><SafeLink href={links.registration} className="button-primary registration-cta" onUnavailable="Registration link to be announced">Register <ArrowRight size={15} /></SafeLink></article>)}</div><div className="registration-info"><div className="registration-info-mark"><Clock3 size={18} /></div><div><span className="eyebrow">Registration information</span><p>Detailed registration and payment instructions will be updated once finalized.</p></div></div><div className="publication-preview" id="publication"><div className="publication-preview-mark"><Orbit size={24} /></div><div className="publication-content"><span className="eyebrow">{publication.title}</span><p className="publication-statement">{publication.statement}</p><div className="publication-logos">{publication.indexingLogos.map((logo) => <div className="publication-logo-item" key={logo.name}><img src={logo.src} alt={logo.alt} loading="lazy" /></div>)}</div></div></div></div></section>
       <section className="section committee-section" id="committees"><div className="container"><SectionHeader eyebrow="Committee" />{committeeGroups.map((group) => <div className="committee-group" key={group.id}>
         <span className="eyebrow">{group.label}</span>
         <div className={`committee-list committee-list--${group.variant}`}>{group.members.map((member) => <article className="committee-person" key={`${group.id}-${member.name}`}>
@@ -321,8 +336,8 @@ export default function ConferenceSite() {
       <section className="section tinted" id="gallery"><div className="container"><SectionHeader eyebrow="Gallery" />{gallery.length ? <div className="speaker-grid">{gallery.map((item) => <img key={item.src} src={item.src} alt={item.alt} loading="lazy" />)}</div> : <EmptyState title="To be announced" description="Conference images will be published here." icon={<Search />} />}</div></section>
       <section className="section" id="accommodation"><div className="container"><SectionHeader eyebrow="Accommodation" />{accommodation.length ? <div className="two-col">{accommodation.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</article>)}</div> : <EmptyState title="To be announced" description="Accommodation details will be updated once arrangements are confirmed." icon={<MapPin />} />}</div></section>
       <section className="section tinted" id="venue"><div className="container"><div className="location-band"><div className="location-copy"><span className="eyebrow">Venue</span><h3>Anurag University</h3><p>Hyderabad, Telangana, India</p><p style={{ marginTop: 14, fontSize: '.76rem' }}>Detailed venue information will be updated once confirmed.</p></div><div className="location-placeholder" aria-label="Abstract venue placeholder"><span className="location-label">Hyderabad · Telangana · India</span></div></div></div></section>
-      <section className="section" id="contact"><div className="container"><SectionHeader eyebrow="Contact" description={contact.label} /><div className="two-col">{contact.people.map((person) => <article className="info-card" key={person.name}><span className="eyebrow">{person.role}</span><h3>{person.name}</h3><p>{person.affiliation}</p>{person.phone && <p><a href={`tel:+91${person.phone}`}>{person.phone}</a></p>}</article>)}</div></div></section>
+      <section className="section" id="contact"><div className="container"><SectionHeader eyebrow="Contact" description={contact.label} /><div className="two-col">{contact.people.map((person) => <article className="info-card" key={person.name}><span className="eyebrow">{person.role}</span><h3>{person.name}</h3><p>{person.affiliation}</p>{person.email && <p className="contact-email">email: <a href={`mailto:${person.email}`}>{person.email}</a></p>}{person.phone && <p><a href={`tel:+91${person.phone}`}>{person.phone}</a></p>}</article>)}</div></div></section>
     </main>
-    <footer className="footer"><div className="container"><div className="footer-grid"><div className="footer-brand"><img src={logoPath} alt="Anurag University" loading="lazy" /><p>{conference.title}<br />{conference.dates} · {conference.location}</p></div><div><h3>Explore</h3><a href="#about">About</a><a href="#programme">Programme</a><a href="#registration">Registration</a><a href="#venue">Venue</a></div><div><h3>Participate</h3><a href="#submission">Submit abstract</a><a href="#speakers">Speakers</a><a href="#contact">Contact</a></div></div><div className="footer-bottom"><span>{conference.acronym} · Organized by {conference.department}</span><span>18–19 December 2026</span></div></div></footer>
+    <footer className="footer"><div className="container"><div className="footer-grid"><div className="footer-brand"><img src={logoPath} alt="Anurag University" loading="lazy" /><p>{conference.title}<br />{conference.dates} · {conference.location}</p></div><div><h3>Explore</h3><a href="#about">About</a><a href="#programme">Programme</a><a href="#registration">Registration</a><a href="#venue">Venue</a></div><div><h3>Participate</h3><a href="#submission">Submit manuscript</a><a href="#speakers">Speakers</a><a href="#contact">Contact</a></div></div><div className="footer-bottom"><span>{conference.acronym} · Organized by {conference.department}</span><span>18–19 December 2026</span></div></div></footer>
   </div>;
 }

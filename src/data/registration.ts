@@ -16,4 +16,4 @@ export const registration = [
   },
 ] as const;
 
-export const registrationStatus = 'unknown' as const;
+export const registrationStatus = 'open' as const;
