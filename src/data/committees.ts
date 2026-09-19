@@ -18,7 +18,6 @@ export const organizingSecretary: Official = {
   role: 'Organizing Secretary',
   affiliation: 'Assistant Professor, Department of Chemistry, Anurag University',
   email: 'icracmsd@gmail.com',
-  phone: '9492180096',
 };
 
 export const convener: Official = {
@@ -26,7 +25,6 @@ export const convener: Official = {
   role: 'Convener',
   affiliation: 'Professor of Chemistry, Anurag University',
   email: 'icracmsd@gmail.com',
-  phone: '9989291441',
 };
 
 export const conferenceLeadership: Official[] = [organizingSecretary, convener];

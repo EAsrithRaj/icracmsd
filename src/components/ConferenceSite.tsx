@@ -15,8 +15,8 @@ import { registrationStatus } from '@/data/registration';
 import { researchAreas } from '@/data/research';
 import { speakers } from '@/data/speakers';
 
-import logoAsset from '@/assets/anurag-university-logo.png.asset.json';
-const logoPath = logoAsset.url;
+const logoSquarePath = '/anurag-university-logo-square.png';
+const logoHorizontalPath = '/anurag-university-logo-horizontal.png';
 
 type Group = { label: string; items: { label: string; href: string }[] };
 const groups: Group[] = [
@@ -78,7 +78,7 @@ function Header() {
   const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const choose = (href: string) => { setOpen(null); setMobileOpen(false); setMobileGroup(null); goTo(href); };
-  
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -89,7 +89,8 @@ function Header() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container nav-inner">
         <a className="brand" href="#home" onClick={(e) => { e.preventDefault(); choose('#home'); }} data-testid="link-brand">
-          <img src={logoPath} alt="Anurag University" style={{ width: 44, borderRadius: 12, background: 'white' }} />
+          <img src={logoHorizontalPath} alt="Anurag University" className="brand-logo-desktop" />
+          <img src={logoSquarePath} alt="Anurag University" className="brand-logo-mobile" />
           <div className="brand-conference">
             <strong>{conference.acronym}</strong>
             <span>Dept. of Chemistry · Anurag Univ.</span>
@@ -134,14 +135,14 @@ function Hero() {
         <h1 className="text-display-xl hero-title">ICRACMSD<span>-2026</span></h1>
         <p className="hero-formal-title">International Conference on Recent Advances in Chemical Science, Materials for Sustainable Development</p>
         <p className="hero-department">Organized by {conference.department}</p>
-        
+
         <Countdown className="countdown-panel--hero" />
-        
+
         <div className="hero-actions">
           <a className="button-primary" href={links.registration} target="_blank" rel="noopener noreferrer" data-testid="button-hero-register">Register Now</a>
           <a className="button-secondary" href={links.manuscriptSubmission} target="_blank" rel="noopener noreferrer" data-testid="button-hero-submit">Submit Manuscript</a>
         </div>
-        
+
         <div className="summary-strip">
           <div className="summary-item accent">
             <span className="summary-label">Conference Dates</span>
@@ -228,7 +229,7 @@ function GallerySection() {
     <div className="gallery-grid">
       {galleryImages.map((image, index) => (
         <button key={image.src} className="gallery-thumb" onClick={() => setLightboxIndex(index)} aria-label={image.alt || `Gallery image ${index + 1}`}>
-          <img src={image.src} alt={image.alt} loading="lazy" />
+          <img src={image.src} alt={image.alt} />
         </button>
       ))}
     </div>
@@ -239,12 +240,12 @@ function GallerySection() {
 export default function ConferenceSite() {
   const [activeDay, setActiveDay] = useState(programme[0]!.id);
   const selectedDay = programme.find((day) => day.id === activeDay) ?? programme[0]!;
-  
+
   return <div className="site-shell">
     <Header />
     <main>
       <Hero />
-      
+
       {/* ─── About ─── */}
       <section className="section" id="about">
         <div className="container">
@@ -274,7 +275,7 @@ export default function ConferenceSite() {
           </div>
         </div>
       </section>
-      
+
       {/* ─── Focus ─── */}
       <section className="section" style={{ background: 'var(--color-surface-dim)' }} id="focus">
         <div className="container">
@@ -397,7 +398,6 @@ export default function ConferenceSite() {
             <div className="submission-actions">
               <SafeLink href={links.manuscriptSubmission} className="button-primary" onUnavailable="Submission link to be announced" data-testid="button-submit-manuscript">Submit manuscript <ArrowRight size={15} /></SafeLink>
               <SafeLink href={links.abstractTemplateJoPC} className="button-secondary" onUnavailable="Abstract template to be announced">Abstract template — JoPC</SafeLink>
-              <SafeLink href={links.abstractTemplateAJC} className="button-secondary" onUnavailable="Abstract template to be announced">Abstract template — AJC</SafeLink>
             </div>
           </div>
         </div>
@@ -416,9 +416,9 @@ export default function ConferenceSite() {
                 <div>
                   <h3 style={{ fontSize: 24, marginBottom: 8 }}>{item.audience}</h3>
                   <p style={{ color: 'var(--color-text-muted)', fontSize: 14, marginBottom: 32 }}>
-                    {item.audience === 'Research Scholars' ? 'For research scholars and student researchers.' : 
-                     item.audience === 'Faculty' ? 'For faculty members and academic staff.' : 
-                     'For industry participants and professionals.'}
+                    {item.audience === 'Research Scholars' ? 'For research scholars and student researchers.' :
+                      item.audience === 'Faculty' ? 'For faculty members and academic staff.' :
+                        'For industry participants and professionals.'}
                   </p>
                 </div>
                 <strong style={{ fontSize: 40, marginTop: 'auto', marginBottom: 24, display: 'block' }}>{item.fee}<span className="registration-fee-label" style={{ fontSize: 12, display: 'block', marginTop: 4 }}>Registration fee</span></strong>
@@ -428,16 +428,16 @@ export default function ConferenceSite() {
               </article>
             ))}
           </div>
-          
+
           <div style={{ marginTop: 96, marginBottom: 48 }}>
             <span className="section-eyebrow">{publication.title}</span>
             <h2 className="text-headline-lg" style={{ color: 'var(--color-text-primary)' }}>Indexed Publications</h2>
             <p style={{ marginTop: 16, color: 'var(--color-text-muted)' }}>{publication.statement}</p>
           </div>
-          <div className="publication-logos" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 32, maxWidth: 800, margin: '0 auto' }}>
+          <div className="publication-logos">
             {publication.indexingLogos.map((logo) => (
-              <div className="publication-logo-item" key={logo.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 48, background: 'var(--color-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: 16 }}>
-                <img src={logo.src} alt={logo.alt} loading="lazy" style={{ width: '100%', maxWidth: 220, height: 'auto', filter: 'none', opacity: 1 }} />
+              <div className="publication-logo-item" key={logo.name}>
+                <img src={logo.src} alt={logo.alt} />
               </div>
             ))}
           </div>
@@ -488,14 +488,14 @@ export default function ConferenceSite() {
               <p>Hyderabad, Telangana, India</p>
               <a href="https://maps.google.com/?q=Anurag+University+Hyderabad" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 16 }}><MapIcon size={16} /> View on Google Maps</a>
             </div>
-            
+
             <div className="info-card">
               <span className="section-eyebrow">Accommodation</span>
               <h3>Stay Options</h3>
               <p>{accommodation.length ? accommodation[0]!.title : 'Accommodation details will be updated once arrangements are confirmed.'}</p>
             </div>
           </div>
-          
+
           <div style={{ marginTop: 64, marginBottom: 48 }}>
             <span className="section-eyebrow">{contact.label}</span>
             <h2 className="text-headline-lg" style={{ color: 'var(--color-text-primary)' }}>Contact</h2>
@@ -507,19 +507,18 @@ export default function ConferenceSite() {
                 <h3>{person.name}</h3>
                 <p>{person.affiliation}</p>
                 {person.email && <p style={{ marginTop: 16 }}>Email: <a href={`mailto:${person.email}`}>{person.email}</a></p>}
-                {person.phone && <p>Phone: <a href={`tel:+91${person.phone}`}>{person.phone}</a></p>}
               </article>
             ))}
           </div>
         </div>
       </section>
     </main>
-    
+
     <footer className="footer">
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src={logoPath} alt="Anurag University" loading="lazy" style={{ width: 64, borderRadius: 12, background: 'white' }} />
+            <img src={logoHorizontalPath} alt="Anurag University" />
             <p><strong>{conference.acronym}</strong><br />{conference.title}<br /><br />{conference.dates}<br />Organised by {conference.department}<br />Hyderabad, Telangana, India<br /><br /><a href="mailto:icracmsd@gmail.com">icracmsd@gmail.com</a></p>
           </div>
           <div>
