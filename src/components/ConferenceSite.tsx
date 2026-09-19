@@ -150,7 +150,7 @@ function Hero() {
           </div>
           <div className="summary-item">
             <span className="summary-label">Summit Venue</span>
-            <span className="summary-val">Anurag Univ, Hyderabad</span>
+            <span className="summary-val">Anurag University, Hyderabad</span>
           </div>
           <div className="summary-item accent">
             <span className="summary-label">Indexed Publications</span>
@@ -268,7 +268,7 @@ export default function ConferenceSite() {
                 <div className="icon"><MapPin size={20} /></div>
                 <div>
                   <strong style={{ display: 'block', fontSize: 14, color: 'var(--color-text-primary)' }}>Official Summit Venue</strong>
-                  <span style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{conference.department}, {conference.location}</span>
+                  <span style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{conference.department}, Hyderabad</span>
                 </div>
               </div>
             </div>
