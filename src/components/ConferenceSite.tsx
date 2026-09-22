@@ -128,10 +128,6 @@ function Hero() {
   return <section className="hero mesh-gradient-bg" id="home">
     <div className="hero-inner">
       <div className="container reveal">
-        <div className="hero-pill">
-          <span className="pulse-dot" />
-          <span>{dates.confirmed[0]?.day} {dates.confirmed[0]?.month} {dates.confirmed[0]?.year} · Anurag University, Hyderabad, India</span>
-        </div>
         <h1 className="text-display-xl hero-title">ICRACMSD<span>-2026</span></h1>
         <p className="hero-formal-title">International Conference on Recent Advances in Chemical Science, Materials for Sustainable Development</p>
         <p className="hero-department">Organized by {conference.department}</p>

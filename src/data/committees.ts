@@ -49,6 +49,17 @@ export const committeeGroups: CommitteeGroup[] = [
     ],
   },
   {
+    id: 'advisory-committee',
+    label: 'Advisory Committee',
+    variant: 'members',
+    members: [
+      { name: 'Prof. V. Vijaya Kumar', affiliation: 'Dean, School of Engineering, Anurag University' },
+      { name: 'Prof. M. Mutha Reddy', affiliation: 'Dean, Examinations, Anurag University' },
+      { name: 'Prof. V. Srinivas Rao', affiliation: 'Dean, Student Affairs, Anurag University' },
+      { name: 'Dr. K. Srinivasa Chalapathi', affiliation: 'Associate Dean, School of Engineering, Anurag University' },
+    ],
+  },
+  {
     id: 'conference-chair',
     label: 'Conference Chair',
     variant: 'leadership',
@@ -67,17 +78,6 @@ export const committeeGroups: CommitteeGroup[] = [
     label: 'Organizing Secretary',
     variant: 'leadership',
     members: [{ name: organizingSecretary.name, affiliation: organizingSecretary.affiliation }],
-  },
-  {
-    id: 'advisory-committee',
-    label: 'Advisory Committee',
-    variant: 'members',
-    members: [
-      { name: 'Prof. V. Vijaya Kumar', affiliation: 'Dean, School of Engineering, Anurag University' },
-      { name: 'Prof. M. Mutha Reddy', affiliation: 'Dean, Examinations, Anurag University' },
-      { name: 'Prof. V. Srinivas Rao', affiliation: 'Dean, Student Affairs, Anurag University' },
-      { name: 'Dr. K. Srinivasa Chalapathi', affiliation: 'Associate Dean, School of Engineering, Anurag University' },
-    ],
   },
   {
     id: 'organising-committee',
