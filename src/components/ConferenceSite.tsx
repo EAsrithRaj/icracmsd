@@ -329,7 +329,13 @@ export default function ConferenceSite() {
             <div className="speaker-grid">
               {speakers.map((speaker, index) => (
                 <article className="speaker-card" key={speaker.name}>
-                  <div className="speaker-portrait" aria-hidden="true">{speaker.name.split(' ').map(n => n[0]).join('').substring(0, 2)}</div>
+                  <div className="speaker-portrait">
+                    {speaker.photo ? (
+                      <img src={speaker.photo} alt={speaker.name} loading="lazy" />
+                    ) : (
+                      <span aria-hidden="true">{speaker.name.split(' ').map(n => n[0]).join('').substring(0, 2)}</span>
+                    )}
+                  </div>
                   <h3>{speaker.name}</h3>
                   {speaker.role && <p className="speaker-role">{speaker.role}</p>}
                   {speaker.organisation.map((line) => <p className="speaker-org" key={line}>{line}</p>)}
@@ -394,6 +400,7 @@ export default function ConferenceSite() {
             <div className="submission-actions">
               <SafeLink href={links.manuscriptSubmission} className="button-primary" onUnavailable="Submission link to be announced" data-testid="button-submit-manuscript">Submit manuscript <ArrowRight size={15} /></SafeLink>
               <SafeLink href={links.abstractTemplateJoPC} className="button-secondary" onUnavailable="Abstract template to be announced">Abstract template — JoPC</SafeLink>
+              <SafeLink href={links.abstractTemplateAJC} className="button-secondary" onUnavailable="Abstract template to be announced">Abstract Template — AJC</SafeLink>
             </div>
           </div>
         </div>
@@ -452,9 +459,16 @@ export default function ConferenceSite() {
               <span className="section-eyebrow" style={{ color: 'var(--color-text-muted)' }}>{group.label}</span>
               <div className={`committee-roster committee-roster--${group.variant}`}>
                 {group.members.map((member) => (
-                  <div className="committee-member" key={`${group.id}-${member.name}`}>
-                    <strong>{member.name}</strong>
-                    {member.affiliation && <span>{member.affiliation}</span>}
+                  <div className={`committee-member${member.photo ? ' committee-member--has-photo' : ''}`} key={`${group.id}-${member.name}`}>
+                    {member.photo && (
+                      <div className="committee-photo">
+                        <img src={member.photo} alt={member.name} loading="lazy" />
+                      </div>
+                    )}
+                    <div className="committee-member-info">
+                      <strong>{member.name}</strong>
+                      {member.affiliation && <span>{member.affiliation}</span>}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -499,10 +513,19 @@ export default function ConferenceSite() {
           <div className="two-col">
             {contact.people.map((person) => (
               <article className="info-card" key={person.name}>
-                <span className="section-eyebrow" style={{ color: 'var(--color-text-muted)' }}>{person.role}</span>
-                <h3>{person.name}</h3>
-                <p>{person.affiliation}</p>
-                {person.email && <p style={{ marginTop: 16 }}>Email: <a href={`mailto:${person.email}`}>{person.email}</a></p>}
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 20 }}>
+                  {person.photo && (
+                    <div className="committee-photo" style={{ width: 80, height: 80, borderRadius: 'var(--radius-lg)' }}>
+                      <img src={person.photo} alt={person.name} loading="lazy" />
+                    </div>
+                  )}
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <span className="section-eyebrow" style={{ color: 'var(--color-text-muted)' }}>{person.role}</span>
+                    <h3 style={{ marginBottom: 8 }}>{person.name}</h3>
+                    <p style={{ marginBottom: 12 }}>{person.affiliation}</p>
+                    {person.email && <p style={{ margin: 0 }}>Email: <a href={`mailto:${person.email}`}>{person.email}</a></p>}
+                  </div>
+                </div>
               </article>
             ))}
           </div>

@@ -2,15 +2,22 @@ export type Official = {
   name: string;
   role: string;
   affiliation: string;
-  phone?: string;
-  email?: string;
+  phone?: string | undefined;
+  email?: string | undefined;
+  photo?: string | undefined;
+};
+
+export type CommitteeMember = {
+  name: string;
+  affiliation?: string | undefined;
+  photo?: string | undefined;
 };
 
 export type CommitteeGroup = {
   id: string;
   label: string;
   variant: 'leadership' | 'members' | 'list';
-  members: Array<{ name: string; affiliation?: string }>;
+  members: CommitteeMember[];
 };
 
 export const organizingSecretary: Official = {
@@ -18,6 +25,7 @@ export const organizingSecretary: Official = {
   role: 'Organizing Secretary',
   affiliation: 'Assistant Professor, Department of Chemistry, Anurag University',
   email: 'icracmsd@gmail.com',
+  photo: '/committee/Dr. R. Kishore.jpg',
 };
 
 export const convener: Official = {
@@ -25,6 +33,7 @@ export const convener: Official = {
   role: 'Convener',
   affiliation: 'Professor of Chemistry, Anurag University',
   email: 'icracmsd@gmail.com',
+  photo: '/committee/Dr. E. Laxminarayana.jpg',
 };
 
 export const conferenceLeadership: Official[] = [organizingSecretary, convener];
@@ -35,8 +44,8 @@ export const committeeGroups: CommitteeGroup[] = [
     label: 'Chief Patron',
     variant: 'leadership',
     members: [
-      { name: 'Dr. P. Rajeshwar Reddy, MLA', affiliation: 'Chairman, Anurag University' },
-      { name: 'Mrs. S. Neelima', affiliation: 'CEO, Anurag University' },
+      { name: 'Dr. P. Rajeshwar Reddy, MLA', affiliation: 'Chairman, Anurag University', photo: '/committee/Dr. P. Rajeshwar.jpg' },
+      { name: 'Mrs. S. Neelima', affiliation: 'CEO, Anurag University', photo: '/committee/Mrs. S. Neelima.jpg' },
     ],
   },
   {
@@ -44,8 +53,8 @@ export const committeeGroups: CommitteeGroup[] = [
     label: 'Patrons',
     variant: 'leadership',
     members: [
-      { name: 'Dr. U. B. Desai', affiliation: 'Chancellor, Anurag University' },
-      { name: 'Dr. Archana Mantri', affiliation: 'Vice-Chancellor, Anurag University' },
+      { name: 'Dr. U. B. Desai', affiliation: 'Chancellor, Anurag University', photo: '/committee/Dr. U. B. Desai .jpg' },
+      { name: 'Dr. Archana Mantri', affiliation: 'Vice-Chancellor, Anurag University', photo: '/committee/Dr. Archana Mantri .jpg' },
     ],
   },
   {
@@ -53,10 +62,10 @@ export const committeeGroups: CommitteeGroup[] = [
     label: 'Advisory Committee',
     variant: 'members',
     members: [
-      { name: 'Prof. V. Vijaya Kumar', affiliation: 'Dean, School of Engineering, Anurag University' },
-      { name: 'Prof. M. Mutha Reddy', affiliation: 'Dean, Examinations, Anurag University' },
-      { name: 'Prof. V. Srinivas Rao', affiliation: 'Dean, Student Affairs, Anurag University' },
-      { name: 'Dr. K. Srinivasa Chalapathi', affiliation: 'Associate Dean, School of Engineering, Anurag University' },
+      { name: 'Prof. V. Vijaya Kumar', affiliation: 'Dean, School of Engineering, Anurag University', photo: '/committee/Prof. V. Vijaya Kumar.jpg' },
+      { name: 'Prof. M. Mutha Reddy', affiliation: 'Dean, Examinations, Anurag University', photo: '/committee/Prof. M. Mutha Reddy .jpg' },
+      { name: 'Prof. V. Srinivas Rao', affiliation: 'Dean, Student Affairs, Anurag University', photo: '/committee/Prof. V. Srinivas Rao.jpg' },
+      { name: 'Dr. K. Srinivasa Chalapathi', affiliation: 'Associate Dean, School of Engineering, Anurag University', photo: '/committee/Dr. K. Srinivasa Chalapathi.jpg' },
     ],
   },
   {
@@ -64,20 +73,20 @@ export const committeeGroups: CommitteeGroup[] = [
     label: 'Conference Chair',
     variant: 'leadership',
     members: [
-      { name: 'Dr. Savita Belwal', affiliation: 'Professor & Head, Department of Chemistry, Anurag University' },
+      { name: 'Dr. Savita Belwal', affiliation: 'Professor & Head, Department of Chemistry, Anurag University', photo: '/committee/Dr. Savita Belwal .jpg' },
     ],
   },
   {
     id: 'convener',
     label: 'Convener',
     variant: 'leadership',
-    members: [{ name: convener.name, affiliation: convener.affiliation }],
+    members: [{ name: convener.name, affiliation: convener.affiliation, photo: convener.photo }],
   },
   {
     id: 'organizing-secretary',
     label: 'Organizing Secretary',
     variant: 'leadership',
-    members: [{ name: organizingSecretary.name, affiliation: organizingSecretary.affiliation }],
+    members: [{ name: organizingSecretary.name, affiliation: organizingSecretary.affiliation, photo: organizingSecretary.photo }],
   },
   {
     id: 'organising-committee',
