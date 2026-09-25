@@ -28,7 +28,7 @@ export const speakers: Speaker[] = [
     photo: '/speakers/Dr. G. Gangaraju .png',
   },
   {
-    name: 'Dr. A. S. S. Sainath',
+    name: 'Dr. A. V. S. Sainath',
     role: 'Chief Scientist and Head of the Safety Cell',
     organisation: ['Indan Institute of Chemical Technology', 'India'],
     photo: '/speakers/Dr. A. S. S. Sainath .jpg',
