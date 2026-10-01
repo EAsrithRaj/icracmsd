@@ -399,8 +399,8 @@ export default function ConferenceSite() {
             </div>
             <div className="submission-actions">
               <SafeLink href={links.manuscriptSubmission} className="button-primary" onUnavailable="Submission link to be announced" data-testid="button-submit-manuscript">Submit manuscript <ArrowRight size={15} /></SafeLink>
-              <SafeLink href={links.abstractTemplateJoPC} className="button-secondary" onUnavailable="Abstract template to be announced">Abstract template — JoPC</SafeLink>
-              <SafeLink href={links.abstractTemplateAJC} className="button-secondary" onUnavailable="Abstract template to be announced">Abstract Template — AJC</SafeLink>
+              <SafeLink href={links.abstractTemplateJoPC} className="button-secondary" onUnavailable="Abstract template to be announced">Author Guidelines — JoPC</SafeLink>
+              <SafeLink href={links.abstractTemplateAJC} className="button-secondary" onUnavailable="Abstract template to be announced">Author Guidelines— AJC</SafeLink>
             </div>
           </div>
         </div>
