@@ -23,6 +23,11 @@ export const speakers: Speaker[] = [
     photo: '/speakers/Dr. Anren Hu Tzu Chi .jpeg',
   },
   {
+    name: 'Dr. Beeraiah Baire',
+    organisation: ['Indian Institute of Technology Madras', 'Chennai, India'],
+    photo: '/speakers/beeraiah baire.jpeg',
+  },
+  {
     name: 'Dr. G. Gangaraju',
     organisation: ['Chung-Ang University', 'South Korea'],
     photo: '/speakers/Dr. G. Gangaraju .png',

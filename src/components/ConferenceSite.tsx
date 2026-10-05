@@ -102,6 +102,7 @@ function Header() {
           <a className="nav-link" href="#speakers" onClick={(e) => { e.preventDefault(); choose('#speakers'); }}>Speakers</a>
           <a className="nav-link" href="#programme" onClick={(e) => { e.preventDefault(); choose('#programme'); }}>Schedule</a>
           <a className="nav-link" href="#submission" onClick={(e) => { e.preventDefault(); choose('#submission'); }}>Submit</a>
+          <a className="nav-link" href={links.brochure} target="_blank" rel="noopener noreferrer">Brochure</a>
           <a className="nav-link" href="#contact" onClick={(e) => { e.preventDefault(); choose('#contact'); }}>Contact</a>
         </nav>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -119,6 +120,7 @@ function Header() {
         <button type="button" aria-expanded={mobileGroup === group.label} onClick={() => setMobileGroup(mobileGroup === group.label ? null : group.label)}>{group.label}<ChevronDown /></button>
         {mobileGroup === group.label && <div className="mobile-subnav">{group.items.map((item) => <a href={item.href} key={item.href + item.label} onClick={(e) => { e.preventDefault(); choose(item.href); }}>{item.label}</a>)}</div>}
       </div>)}
+      <a href={links.brochure} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)}>Brochure</a>
       <a href="#contact" onClick={(e) => { e.preventDefault(); choose('#contact'); }}>Contact</a>
     </div>}
   </>;

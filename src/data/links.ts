@@ -8,5 +8,6 @@ export const links = {
   university: '#university',
   chemistry: '#chemistry',
   venue: '#venue',
+  brochure: '/ICRACMSD-2026 Anurag University.pdf',
 };
 
