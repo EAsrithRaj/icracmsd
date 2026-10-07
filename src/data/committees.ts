@@ -130,6 +130,9 @@ export const committeeGroups: CommitteeGroup[] = [
       { name: 'Dr. B. Yadagiri', affiliation: 'Osmania University' },
       { name: 'Dr. B. P. Muralidhar Reddy', affiliation: 'Osmania University' },
       { name: 'Dr. Ch. Venkata Ramana Reddy', affiliation: 'JNTU Hyderabad' },
+      { name: 'Dr. Someshwar Pola', affiliation: 'Osmania University' },
+      { name: 'Dr. D. Nagaraju', affiliation: "Vignan's University Hyderabad Campus" },
+      { name: 'Dr. P. Aparna', affiliation: 'JNTU Hyderabad' },
     ],
   },
 ];

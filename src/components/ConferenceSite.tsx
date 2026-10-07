@@ -398,20 +398,36 @@ export default function ConferenceSite() {
                 <span><Presentation size={15} /> Oral presentation</span>
                 <span><Layers3 size={15} /> Poster presentation</span>
               </div>
+              <p style={{ fontWeight: 600, fontStyle: 'italic', color: "#ffffffff" }}><br></br>*Authors are required to pay an Article Processing Charge (APC) of INR 15,000/- for JoPC and INR 12,000/- for AJC upon acceptance of their manuscript for publication.</p>
             </div>
             <div className="submission-actions">
-              <SafeLink href={links.manuscriptSubmission} className="button-primary" onUnavailable="Submission link to be announced" data-testid="button-submit-manuscript">Submit manuscript <ArrowRight size={15} /></SafeLink>
+              <SafeLink href={links.manuscriptSubmission} className="button-primary" onUnavailable="Submission link to be announced" data-testid="button-submit-manuscript">Submit manuscript</SafeLink>
               <SafeLink href={links.abstractTemplateJoPC} className="button-secondary" onUnavailable="Abstract template to be announced">Author Guidelines — JoPC</SafeLink>
               <SafeLink href={links.abstractTemplateAJC} className="button-secondary" onUnavailable="Abstract template to be announced">Author Guidelines— AJC</SafeLink>
             </div>
           </div>
+
+          {/* ─── Publication ─── */}
+          <div style={{ marginTop: 50, marginBottom: 30 }}>
+            <span className="section-eyebrow">{publication.title}</span>
+            <h2 className="text-headline-lg" style={{ color: 'var(--color-text-primary)' }}>Indexed Publications</h2>
+            <p style={{ marginTop: 10, color: 'var(--color-text-muted)' }}>{publication.statement}</p>
+          </div>
+          <div className="publication-logos">
+            {publication.indexingLogos.map((logo) => (
+              <div className="publication-logo-item" key={logo.name}>
+                <img src={logo.src} alt={logo.alt} />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ─── Registration & Publication ─── */}
+      {/* ─── Registration ─── */}
       <section className="section" style={{ background: 'var(--color-surface-dim)' }} id="registration">
+
         <div className="container">
-          <div style={{ marginBottom: 48 }}>
+          <div style={{ marginTop: 80, marginBottom: 48 }}>
             <span className="section-eyebrow">{registrationStatus === 'open' ? 'Registration open' : 'To be announced'}</span>
             <h2 className="text-headline-lg" style={{ color: 'var(--color-text-primary)' }}>Registration</h2>
           </div>
@@ -428,22 +444,9 @@ export default function ConferenceSite() {
                 </div>
                 <strong style={{ fontSize: 40, marginTop: 'auto', marginBottom: 24, display: 'block' }}>{item.fee}<span className="registration-fee-label" style={{ fontSize: 12, display: 'block', marginTop: 4 }}>Registration fee</span></strong>
                 <div className="registration-cta">
-                  <SafeLink href={links.registration} className="button-primary" style={{ width: '100%', justifyContent: 'center' }} onUnavailable="Registration link to be announced">Register <ArrowRight size={15} /></SafeLink>
+                  <SafeLink href={links.registration} className="button-primary" style={{ width: '100%', justifyContent: 'center' }} onUnavailable="Registration link to be announced">Register</SafeLink>
                 </div>
               </article>
-            ))}
-          </div>
-
-          <div style={{ marginTop: 96, marginBottom: 48 }}>
-            <span className="section-eyebrow">{publication.title}</span>
-            <h2 className="text-headline-lg" style={{ color: 'var(--color-text-primary)' }}>Indexed Publications</h2>
-            <p style={{ marginTop: 16, color: 'var(--color-text-muted)' }}>{publication.statement}</p>
-          </div>
-          <div className="publication-logos">
-            {publication.indexingLogos.map((logo) => (
-              <div className="publication-logo-item" key={logo.name}>
-                <img src={logo.src} alt={logo.alt} />
-              </div>
             ))}
           </div>
         </div>
