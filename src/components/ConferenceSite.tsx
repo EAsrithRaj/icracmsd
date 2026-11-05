@@ -34,6 +34,8 @@ import { registration } from "@/data/registration";
 import { registrationStatus } from "@/data/registration";
 import { researchAreas } from "@/data/research";
 import { speakers } from "@/data/speakers";
+import PixelCard from "./PixelCard";
+import Counter from "./Counter";
 
 const logoSquarePath = "/anurag-university-logo-square.png";
 const logoHorizontalPath = "/anurag-university-logo-horizontal.png";
@@ -105,32 +107,94 @@ function EmptyState({
   );
 }
 
-function Countdown({ className = "" }: { className?: string }) {
-  const [now, setNow] = useState<number | null>(null);
-  const start = useMemo(() => new Date(dates.startIso).getTime(), []);
-  const end = useMemo(() => new Date(dates.endIso).getTime(), []);
-  useEffect(() => {
-    setNow(Date.now());
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const current = now ?? start;
-  const state = current < start ? "before" : current < end ? "during" : "after";
-  const remaining = state === "before" ? Math.max(0, start - current) : Math.max(0, end - current);
-  const totalSeconds = Math.floor(remaining / 1000);
-  const units = {
+interface TimeRemaining {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  isStarted: boolean;
+}
+
+const CONFERENCE_START_TIMESTAMP = new Date(dates.startIso).getTime();
+
+function calculateTimeRemaining(targetTimestamp: number): TimeRemaining {
+  const diff = targetTimestamp - Date.now();
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, isStarted: true };
+  }
+  const totalSeconds = Math.floor(diff / 1000);
+  return {
     days: Math.floor(totalSeconds / 86400),
     hours: Math.floor((totalSeconds % 86400) / 3600),
     minutes: Math.floor((totalSeconds % 3600) / 60),
     seconds: totalSeconds % 60,
+    isStarted: false,
   };
+}
+
+function Countdown({ className = "" }: { className?: string }) {
+  const [time, setTime] = useState<TimeRemaining>(() =>
+    calculateTimeRemaining(CONFERENCE_START_TIMESTAMP),
+  );
+
+  useEffect(() => {
+    const initial = calculateTimeRemaining(CONFERENCE_START_TIMESTAMP);
+    setTime(initial);
+    if (initial.isStarted) return;
+
+    const timer = window.setInterval(() => {
+      const updated = calculateTimeRemaining(CONFERENCE_START_TIMESTAMP);
+      setTime(updated);
+      if (updated.isStarted) {
+        window.clearInterval(timer);
+      }
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  if (time.isStarted) {
+    return (
+      <div className={`countdown-panel ${className}`.trim()} aria-label="Conference status">
+        <div className="countdown-started-panel" data-testid="countdown-started">
+          <div className="countdown-started-badge">
+            <span className="countdown-started-dot" />
+            <span>Event in Progress</span>
+          </div>
+          <h3 className="countdown-started-title">ICRACMSD-2026 Has Begun</h3>
+          <p className="countdown-started-subtitle">
+            18–19 December 2026 · Department of Chemistry, Anurag University
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const units = [
+    { label: "Days", value: time.days },
+    { label: "Hours", value: time.hours },
+    { label: "Minutes", value: time.minutes },
+    { label: "Seconds", value: time.seconds },
+  ];
+
   return (
     <div className={`countdown-panel ${className}`.trim()} aria-label="Conference countdown">
       <div className="countdown-grid" aria-live="polite" data-testid="countdown-values">
-        {Object.entries(units).map(([label, value], i) => (
-          <div className={`time-box ${i === 3 ? "accent" : ""}`} key={label}>
-            <span className="time-value">{String(value).padStart(2, "0")}</span>
-            <span className="time-label">{label}</span>
+        {units.map((unit, i) => (
+          <div className={`time-box ${i === 3 ? "accent" : ""}`} key={unit.label}>
+            <span className="time-value">
+              <Counter
+                value={unit.value}
+                minDigits={2}
+                intro={false}
+                duration={0.5}
+                bounce={0.1}
+                fontSize="inherit"
+                textColor={i === 3 ? "#BF1020" : "#1E2D5C"}
+                motionBlur={false}
+              />
+            </span>
+            <span className="time-label">{unit.label}</span>
           </div>
         ))}
       </div>
@@ -610,45 +674,58 @@ export default function ConferenceSite() {
             </div>
             <div className="registration-grid">
               {registration.map((item) => (
-                <article
-                  className="registration-card"
-                  key={item.audience}
-                  style={{ minHeight: 300, display: "flex", flexDirection: "column", padding: 32 }}
-                >
-                  <div>
-                    <h3 style={{ fontSize: 24, marginBottom: 8 }}>{item.audience}</h3>
-                    <p style={{ color: "var(--color-text-muted)", fontSize: 14, marginBottom: 32 }}>
-                      {item.audience === "Research Scholars"
-                        ? "For research scholars and student researchers."
-                        : item.audience === "Faculty"
-                          ? "For faculty members and academic staff."
-                          : item.audience === "Overseas Participants"
-                            ? "For international and overseas participants."
-                            : "For industry participants and professionals."}
-                    </p>
-                  </div>
-                  <strong
-                    style={{ fontSize: 40, marginTop: "auto", marginBottom: 24, display: "block" }}
+                <PixelCard key={item.audience}>
+                  <article
+                    className="registration-card"
+                    style={{
+                      minHeight: 300,
+                      display: "flex",
+                      flexDirection: "column",
+                      padding: 32,
+                    }}
                   >
-                    {item.fee}
-                    <span
-                      className="registration-fee-label"
-                      style={{ fontSize: 12, display: "block", marginTop: 4 }}
+                    <div>
+                      <h3 style={{ fontSize: 24, marginBottom: 8 }}>{item.audience}</h3>
+                      <p
+                        style={{ color: "var(--color-text-muted)", fontSize: 14, marginBottom: 32 }}
+                      >
+                        {item.audience === "Research Scholars"
+                          ? "For research scholars and student researchers."
+                          : item.audience === "Faculty"
+                            ? "For faculty members and academic staff."
+                            : item.audience === "Overseas Participants"
+                              ? "For international and overseas participants."
+                              : "For industry participants and professionals."}
+                      </p>
+                    </div>
+                    <strong
+                      style={{
+                        fontSize: 40,
+                        marginTop: "auto",
+                        marginBottom: 24,
+                        display: "block",
+                      }}
                     >
-                      Registration fee
-                    </span>
-                  </strong>
-                  <div className="registration-cta">
-                    <SafeLink
-                      href={links.registration}
-                      className="button-primary"
-                      style={{ width: "100%", justifyContent: "center" }}
-                      onUnavailable="Registration link to be announced"
-                    >
-                      Register
-                    </SafeLink>
-                  </div>
-                </article>
+                      {item.fee}
+                      <span
+                        className="registration-fee-label"
+                        style={{ fontSize: 12, display: "block", marginTop: 4 }}
+                      >
+                        Registration fee
+                      </span>
+                    </strong>
+                    <div className="registration-cta">
+                      <SafeLink
+                        href={links.registration}
+                        className="button-primary"
+                        style={{ width: "100%", justifyContent: "center" }}
+                        onUnavailable="Registration link to be announced"
+                      >
+                        Register
+                      </SafeLink>
+                    </div>
+                  </article>
+                </PixelCard>
               ))}
             </div>
           </div>

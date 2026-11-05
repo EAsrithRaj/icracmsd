@@ -415,26 +415,47 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  background: var(--color-surface-container);
-  border: 1px solid var(--color-border-subtle);
+  background: #ffffff;
+  border: 1px solid rgba(30, 45, 92, 0.12);
   border-radius: var(--radius-lg);
   padding: 16px;
+  box-shadow: 0 4px 20px rgba(30, 45, 92, 0.04);
 }
 .time-box {
-  background: rgba(15, 23, 42, 0.03);
+  background: #f7f8fa;
   border-radius: var(--radius-md);
   padding: 16px 24px;
   text-align: center;
-  border: 1px solid rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(30, 45, 92, 0.08);
+  min-width: 96px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.time-box:hover {
+  background: #eef1f5;
+  border-color: rgba(30, 45, 92, 0.16);
+}
+.time-box.accent {
+  background: #f7f8fa;
+  border-color: rgba(191, 16, 32, 0.2);
+}
+.time-box.accent:hover {
+  background: #eef1f5;
+  border-color: rgba(191, 16, 32, 0.35);
 }
 .time-value {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
-  color: var(--color-text-primary);
+  color: #1e2d5c;
   line-height: 1;
+  min-height: 40px;
+}
+.time-box.accent .time-value {
+  color: #bf1020;
 }
 .time-label {
   display: block;
@@ -442,12 +463,53 @@
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-text-dim);
+  letter-spacing: 0.12em;
+  color: #475569;
   margin-top: 8px;
 }
-.time-box.accent .time-value {
-  color: var(--color-primary-container);
+
+/* ─── Event Started State ─── */
+.countdown-started-panel {
+  background: #ffffff;
+  border: 1px solid rgba(30, 45, 92, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 28px 40px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(30, 45, 92, 0.04);
+}
+.countdown-started-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(191, 16, 32, 0.08);
+  color: #bf1020;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+}
+.countdown-started-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bf1020;
+}
+.countdown-started-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e2d5c;
+  margin: 0 0 8px 0;
+}
+.countdown-started-subtitle {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #475569;
+  margin: 0;
 }
 
 .hero-actions {
@@ -947,6 +1009,24 @@
   gap: 16px;
 }
 
+/* ─── PixelCard wrapper ─── */
+.pixel-card-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-container);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.pixel-card-wrapper:hover {
+  border-color: rgba(30, 45, 92, 0.25);
+  box-shadow:
+    0 0 20px rgba(30, 45, 92, 0.06),
+    0 0 40px rgba(191, 16, 32, 0.04);
+}
+
 /* ─── Registration ─── */
 .registration-grid {
   display: grid;
@@ -954,9 +1034,6 @@
   gap: 24px;
 }
 .registration-card {
-  background: var(--color-surface-container);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
   padding: 32px;
 }
 .registration-card h3 {
@@ -1387,6 +1464,27 @@
   }
   .countdown-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .time-box {
+    min-width: 0;
+    padding: 12px 16px;
+  }
+  .time-value {
+    font-size: 28px;
+    min-height: 32px;
+  }
+  .time-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+  .countdown-started-panel {
+    padding: 20px 24px;
+  }
+  .countdown-started-title {
+    font-size: 20px;
   }
   .focus-grid,
   .research-grid,
