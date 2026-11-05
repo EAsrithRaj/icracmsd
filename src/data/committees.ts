@@ -100,7 +100,7 @@ export const committeeGroups: CommitteeGroup[] = [
       { name: 'Dr. G. Mallesham', affiliation: 'Assistant Professor' },
       { name: 'Mr. Gaurav Singh', affiliation: 'Assistant Professor' },
       { name: 'Dr. M. Pradeep Kumar', affiliation: 'Assistant Professor' },
-      { name: 'Dr. Ravi', affiliation: 'Assistant Professor' },
+      { name: 'Dr. D. Ravi Kumar', affiliation: 'Assistant Professor' },
       { name: 'Dr. Challa Pradeep', affiliation: 'Assistant Professor' },
       { name: 'Dr. B. Saikrishna', affiliation: 'Assistant Professor' },
       { name: 'Dr. K. Sandhya', affiliation: 'Assistant Professor' },
