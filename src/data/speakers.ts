@@ -56,9 +56,4 @@ export const speakers: Speaker[] = [
     organisation: ["IICT, Hyderabad"],
     photo: "/speakers/Dr. K. Suresh Babu .jpg",
   },
-  {
-    name: "Dr. Srinivas Reddy",
-    organisation: ["Director IICT "],
-    photo: "/speakers/Dr Srinivas Reddy.jpeg",
-  },
 ];

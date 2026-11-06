@@ -36,6 +36,7 @@ import { researchAreas } from "@/data/research";
 import { speakers } from "@/data/speakers";
 import PixelCard from "./PixelCard";
 import Counter from "./Counter";
+import AnimatedContent from "./AnimatedContent";
 
 const logoSquarePath = "/anurag-university-logo-square.png";
 const logoHorizontalPath = "/anurag-university-logo-horizontal.png";
@@ -393,39 +394,56 @@ function Hero() {
     <section className="hero mesh-gradient-bg" id="home">
       <div className="hero-inner">
         <div className="container reveal">
-          <h1 className="text-display-xl hero-title">
-            ICRACMSD<span>-2026</span>
-          </h1>
-          <p className="hero-formal-title">
-            International Conference on Recent Advances in Chemical Science, Materials for
-            Sustainable Development
-          </p>
-          <p className="hero-department">Organized by {conference.department}</p>
+          <AnimatedContent
+            trigger="mount"
+            distance={24}
+            duration={0.85}
+            ease="power3.out"
+            stagger={0.12}
+            staggerFrom="start"
+          >
+            <h1 className="text-display-xl hero-title">
+              ICRACMSD<span>-2026</span>
+            </h1>
+            <p className="hero-formal-title">
+              International Conference on Recent Advances in Chemical Science, Materials for
+              Sustainable Development
+            </p>
+            <p className="hero-department">Organized by {conference.department}</p>
 
-          <Countdown className="countdown-panel--hero" />
+            <Countdown className="countdown-panel--hero" />
 
-          <div className="hero-actions">
-            <a
-              className="button-primary"
-              href={links.registration}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="button-hero-register"
-            >
-              Register Now
-            </a>
-            <a
-              className="button-secondary"
-              href={links.manuscriptSubmission}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="button-hero-submit"
-            >
-              Submit Manuscript
-            </a>
-          </div>
+            <div className="hero-actions">
+              <a
+                className="button-primary"
+                href={links.registration}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="button-hero-register"
+              >
+                Register Now
+              </a>
+              <a
+                className="button-secondary"
+                href={links.manuscriptSubmission}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="button-hero-submit"
+              >
+                Submit Manuscript
+              </a>
+            </div>
+          </AnimatedContent>
 
-          <div className="summary-strip">
+          <AnimatedContent
+            trigger="mount"
+            distance={20}
+            duration={0.85}
+            delay={0.6}
+            stagger={0.08}
+            staggerFrom="start"
+            className="summary-strip"
+          >
             <div className="summary-item accent">
               <span className="summary-label">Conference Dates</span>
               <span className="summary-val">{conference.dates}</span>
@@ -442,7 +460,7 @@ function Hero() {
               <span className="summary-label">Summit Mode</span>
               <span className="summary-val">In-Person Academic Summit</span>
             </div>
-          </div>
+          </AnimatedContent>
         </div>
       </div>
     </section>
@@ -493,10 +511,18 @@ function SafeLink({
 
 function ProgrammeTimeline({ day }: { day: (typeof programme)[number] }) {
   return (
-    <div
+    <AnimatedContent
+      key={day.id}
       className="programme-timeline"
       aria-label={`${day.label} programme`}
       style={{ maxWidth: 800, margin: "32px auto 0" }}
+      distance={24}
+      duration={0.65}
+      ease="power3.out"
+      blur={2}
+      threshold={0.12}
+      stagger={0.06}
+      staggerFrom="start"
     >
       {day.items.map((item, index) => (
         <article className="programme-row" key={`${item.time}-${item.title}-${index}`}>
@@ -507,7 +533,7 @@ function ProgrammeTimeline({ day }: { day: (typeof programme)[number] }) {
           </div>
         </article>
       ))}
-    </div>
+    </AnimatedContent>
   );
 }
 
@@ -575,7 +601,16 @@ function GallerySection() {
     );
   return (
     <>
-      <div className="gallery-grid">
+      <AnimatedContent
+        className="gallery-grid"
+        distance={32}
+        duration={0.75}
+        ease="power3.out"
+        blur={2}
+        threshold={0.12}
+        stagger={0.08}
+        staggerFrom="start"
+      >
         {galleryImages.map((image, index) => (
           <button
             key={image.src}
@@ -586,7 +621,7 @@ function GallerySection() {
             <img src={image.src} alt={image.alt} />
           </button>
         ))}
-      </div>
+      </AnimatedContent>
       {lightboxIndex !== null && (
         <GalleryLightbox
           images={galleryImages}
@@ -614,14 +649,31 @@ export default function ConferenceSite() {
           id="speakers"
         >
           <div className="container">
-            <div style={{ textAlign: "center", marginBottom: 64 }}>
-              <span className="section-eyebrow">Distinguished Assembly</span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Keynote & Invited Speakers
-              </h2>
-            </div>
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ textAlign: "center", marginBottom: 64 }}>
+                <span className="section-eyebrow">Distinguished Assembly</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Keynote & Invited Speakers
+                </h2>
+              </div>
+            </AnimatedContent>
             {speakers.length ? (
-              <div className="speaker-grid">
+              <AnimatedContent
+                className="speaker-grid"
+                distance={32}
+                duration={0.75}
+                ease="power3.out"
+                blur={2}
+                threshold={0.12}
+                stagger={0.08}
+                staggerFrom="start"
+              >
                 {speakers.map((speaker, index) => (
                   <article className="speaker-card" key={speaker.name}>
                     <div className="speaker-portrait">
@@ -646,7 +698,7 @@ export default function ConferenceSite() {
                     ))}
                   </article>
                 ))}
-              </div>
+              </AnimatedContent>
             ) : (
               <EmptyState
                 title="To be announced"
@@ -664,17 +716,53 @@ export default function ConferenceSite() {
           id="registration"
         >
           <div className="container">
-            <div style={{ marginTop: 80, marginBottom: 48 }}>
-              <span className="section-eyebrow">
-                {registrationStatus === "open" ? "Registration open" : "To be announced"}
-              </span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Registration
-              </h2>
-            </div>
-            <div className="registration-grid">
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ marginTop: 80, marginBottom: 48 }}>
+                <span className="section-eyebrow">
+                  {registrationStatus === "open" ? "Registration open" : "To be announced"}
+                </span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Registration
+                </h2>
+              </div>
+            </AnimatedContent>
+            <AnimatedContent
+              className="registration-grid"
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.08}
+              staggerFrom="start"
+            >
               {registration.map((item) => (
-                <PixelCard key={item.audience}>
+                <PixelCard
+                  key={item.audience}
+                  theme="light"
+                  colors={["#1E2D5C", "#BF1020", "#1E2D5C"]}
+                  glowColor="#BF1020"
+                  shape="square"
+                  origin="pointer"
+                  gap={7}
+                  pixelSize={2.5}
+                  speed={25}
+                  revealDuration={600}
+                  spotlight={0.35}
+                  glow={0.2}
+                  opacity={0.55}
+                  fade={0.7}
+                  trigger="hover"
+                  radius={20}
+                  clickPulse={false}
+                  intro={true}
+                >
                   <article
                     className="registration-card"
                     style={{
@@ -727,85 +815,119 @@ export default function ConferenceSite() {
                   </article>
                 </PixelCard>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* ─── Call for Papers ─── */}
         <section className="section" id="submission">
           <div className="container">
-            <div className="submission-band">
-              <div>
-                <span className="section-eyebrow">Call for papers</span>
-                <h2>Submit Your Manuscript</h2>
-                <p className="submission-lede">
-                  Researchers and participants are invited to contribute to the conference through
-                  oral and poster presentations.
-                </p>
-                <div className="presentation-list">
-                  <span>
-                    <Presentation size={15} /> Oral presentation
-                  </span>
-                  <span>
-                    <Layers3 size={15} /> Poster presentation
-                  </span>
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div className="submission-band">
+                <div>
+                  <span className="section-eyebrow">Call for papers</span>
+                  <h2>Submit Your Manuscript</h2>
+                  <p className="submission-lede">
+                    Researchers and participants are invited to contribute to the conference through
+                    oral and poster presentations.
+                  </p>
+                  <div className="presentation-list">
+                    <span>
+                      <Presentation size={15} /> Oral presentation
+                    </span>
+                    <span>
+                      <Layers3 size={15} /> Poster presentation
+                    </span>
+                  </div>
+                  <p style={{ fontWeight: 600, fontStyle: "italic", color: "#ffffffff" }}>
+                    <br></br>*Authors are required to pay an Article Processing Charge (APC) of INR
+                    15,000/- for JoPC and INR 12,000/- for AJC upon acceptance of their manuscript
+                    for publication.
+                  </p>
                 </div>
-                <p style={{ fontWeight: 600, fontStyle: "italic", color: "#ffffffff" }}>
-                  <br></br>*Authors are required to pay an Article Processing Charge (APC) of INR
-                  15,000/- for JoPC and INR 12,000/- for AJC upon acceptance of their manuscript for
-                  publication.
-                </p>
+                <div className="submission-actions">
+                  <SafeLink
+                    href={links.manuscriptSubmission}
+                    className="button-primary"
+                    onUnavailable="Submission link to be announced"
+                    data-testid="button-submit-manuscript"
+                  >
+                    Submit manuscript
+                  </SafeLink>
+                  <SafeLink
+                    href={links.abstractTemplateJoPC}
+                    className="button-secondary"
+                    onUnavailable="Abstract template to be announced"
+                  >
+                    Author Guidelines — JoPC
+                  </SafeLink>
+                  <SafeLink
+                    href={links.abstractTemplateAJC}
+                    className="button-secondary"
+                    onUnavailable="Abstract template to be announced"
+                  >
+                    Author Guidelines— AJC
+                  </SafeLink>
+                </div>
               </div>
-              <div className="submission-actions">
-                <SafeLink
-                  href={links.manuscriptSubmission}
-                  className="button-primary"
-                  onUnavailable="Submission link to be announced"
-                  data-testid="button-submit-manuscript"
-                >
-                  Submit manuscript
-                </SafeLink>
-                <SafeLink
-                  href={links.abstractTemplateJoPC}
-                  className="button-secondary"
-                  onUnavailable="Abstract template to be announced"
-                >
-                  Author Guidelines — JoPC
-                </SafeLink>
-                <SafeLink
-                  href={links.abstractTemplateAJC}
-                  className="button-secondary"
-                  onUnavailable="Abstract template to be announced"
-                >
-                  Author Guidelines— AJC
-                </SafeLink>
-              </div>
-            </div>
+            </AnimatedContent>
 
             {/* ─── Publication ─── */}
-            <div style={{ marginTop: 50, marginBottom: 30 }}>
-              <span className="section-eyebrow">{publication.title}</span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Indexed Publications
-              </h2>
-              <p style={{ marginTop: 10, color: "var(--color-text-muted)" }}>
-                {publication.statement}
-              </p>
-            </div>
-            <div className="publication-logos">
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ marginTop: 50, marginBottom: 30 }}>
+                <span className="section-eyebrow">{publication.title}</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Indexed Publications
+                </h2>
+                <p style={{ marginTop: 10, color: "var(--color-text-muted)" }}>
+                  {publication.statement}
+                </p>
+              </div>
+            </AnimatedContent>
+            <AnimatedContent
+              className="publication-logos"
+              distance={24}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.08}
+              staggerFrom="start"
+            >
               {publication.indexingLogos.map((logo) => (
                 <div className="publication-logo-item" key={logo.name}>
                   <img src={logo.src} alt={logo.alt} />
                 </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* ─── About ─── */}
         <section className="section" id="about">
           <div className="container">
-            <div className="about-grid">
+            <AnimatedContent
+              className="about-grid"
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.12}
+              staggerFrom="start"
+            >
               <div>
                 <span className="section-eyebrow">Genesis & Objective</span>
                 <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
@@ -869,24 +991,41 @@ export default function ConferenceSite() {
                   </div>
                 </div>
               </div>
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* ─── Focus ─── */}
         <section className="section" style={{ background: "var(--color-surface-dim)" }} id="focus">
           <div className="container">
-            <div style={{ textAlign: "center", marginBottom: 64 }}>
-              <span className="section-eyebrow">Strategic Directives</span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Conference Focus & Objectives
-              </h2>
-              <p style={{ color: "var(--color-text-muted)", marginTop: 16 }}>
-                Four interconnected pillars shaping the dialogue and collaborative breakthroughs at{" "}
-                {conference.acronym}.
-              </p>
-            </div>
-            <div className="focus-grid">
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ textAlign: "center", marginBottom: 64 }}>
+                <span className="section-eyebrow">Strategic Directives</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Conference Focus & Objectives
+                </h2>
+                <p style={{ color: "var(--color-text-muted)", marginTop: 16 }}>
+                  Four interconnected pillars shaping the dialogue and collaborative breakthroughs
+                  at {conference.acronym}.
+                </p>
+              </div>
+            </AnimatedContent>
+            <AnimatedContent
+              className="focus-grid"
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.08}
+              staggerFrom="start"
+            >
               {programmeOutcomes.map((outcome, i) => (
                 <div className={`focus-card ${i % 2 === 0 ? "accent" : ""}`} key={outcome.number}>
                   <div>
@@ -900,35 +1039,52 @@ export default function ConferenceSite() {
                   <div className="focus-card-footer">Explore Directive →</div>
                 </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* ─── Research ─── */}
         <section className="section" id="research">
           <div className="container">
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "space-between",
-                alignItems: "flex-end",
-                marginBottom: 64,
-                gap: 24,
-              }}
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
             >
-              <div>
-                <span className="section-eyebrow">Scientific Taxonomy</span>
-                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                  Conference Research Disciplines
-                </h2>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                  alignItems: "flex-end",
+                  marginBottom: 64,
+                  gap: 24,
+                }}
+              >
+                <div>
+                  <span className="section-eyebrow">Scientific Taxonomy</span>
+                  <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                    Conference Research Disciplines
+                  </h2>
+                </div>
+                <p style={{ maxWidth: 400, color: "var(--color-text-muted)" }}>
+                  The symposium invites original theoretical and applied contributions covering
+                  these research domains.
+                </p>
               </div>
-              <p style={{ maxWidth: 400, color: "var(--color-text-muted)" }}>
-                The symposium invites original theoretical and applied contributions covering these
-                research domains.
-              </p>
-            </div>
-            <div className="research-grid">
+            </AnimatedContent>
+            <AnimatedContent
+              className="research-grid"
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.08}
+              staggerFrom="start"
+            >
               {researchAreas.map((area, index) => (
                 <div className="research-card" key={area.title}>
                   <span className="track-label">TRACK 0{index + 1}</span>
@@ -938,34 +1094,42 @@ export default function ConferenceSite() {
                   </p>
                 </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* ─── Programme ─── */}
         <section className="section" id="programme">
           <div className="container">
-            <div style={{ textAlign: "center", marginBottom: 48 }}>
-              <span className="section-eyebrow">Conference Timeline</span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Scientific Programme Schedule
-              </h2>
-            </div>
-            <div className="programme-tabs" role="tablist" style={{ justifyContent: "center" }}>
-              {programme.map((day) => (
-                <button
-                  key={day.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeDay === day.id}
-                  className={activeDay === day.id ? "is-active" : ""}
-                  onClick={() => setActiveDay(day.id)}
-                >
-                  <span>{day.label}</span>
-                  <strong>{day.date}</strong>
-                </button>
-              ))}
-            </div>
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ textAlign: "center", marginBottom: 48 }}>
+                <span className="section-eyebrow">Conference Timeline</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Scientific Programme Schedule
+                </h2>
+              </div>
+              <div className="programme-tabs" role="tablist" style={{ justifyContent: "center" }}>
+                {programme.map((day) => (
+                  <button
+                    key={day.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeDay === day.id}
+                    className={activeDay === day.id ? "is-active" : ""}
+                    onClick={() => setActiveDay(day.id)}
+                  >
+                    <span>{day.label}</span>
+                    <strong>{day.date}</strong>
+                  </button>
+                ))}
+              </div>
+            </AnimatedContent>
             <ProgrammeTimeline day={selectedDay} />
           </div>
         </section>
@@ -973,13 +1137,30 @@ export default function ConferenceSite() {
         {/* ─── Dates ─── */}
         <section className="section" style={{ background: "var(--color-surface-dim)" }} id="dates">
           <div className="container">
-            <div style={{ marginBottom: 48 }}>
-              <span className="section-eyebrow">Key Milestones</span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Important Dates
-              </h2>
-            </div>
-            <div className="dates-grid">
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ marginBottom: 48 }}>
+                <span className="section-eyebrow">Key Milestones</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Important Dates
+                </h2>
+              </div>
+            </AnimatedContent>
+            <AnimatedContent
+              className="dates-grid"
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.08}
+              staggerFrom="start"
+            >
               {dates.confirmed.map((item) => (
                 <article className="date-card" key={item.label}>
                   <span className="date-card-day">{item.day}</span>
@@ -990,25 +1171,50 @@ export default function ConferenceSite() {
                   <h3>{item.label}</h3>
                 </article>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* ─── Committee ─── */}
         <section className="section" id="committees">
           <div className="container">
-            <div style={{ marginBottom: 48 }}>
-              <span className="section-eyebrow">Organization</span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Committee
-              </h2>
-            </div>
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ marginBottom: 48 }}>
+                <span className="section-eyebrow">Organization</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Committee
+                </h2>
+              </div>
+            </AnimatedContent>
             {committeeGroups.map((group) => (
               <div className="committee-group" key={group.id}>
-                <span className="section-eyebrow" style={{ color: "var(--color-text-muted)" }}>
-                  {group.label}
-                </span>
-                <div className={`committee-roster committee-roster--${group.variant}`}>
+                <AnimatedContent
+                  distance={20}
+                  duration={0.65}
+                  ease="power3.out"
+                  blur={1}
+                  threshold={0.12}
+                >
+                  <span className="section-eyebrow" style={{ color: "var(--color-text-muted)" }}>
+                    {group.label}
+                  </span>
+                </AnimatedContent>
+                <AnimatedContent
+                  className={`committee-roster committee-roster--${group.variant}`}
+                  distance={28}
+                  duration={0.75}
+                  ease="power3.out"
+                  blur={2}
+                  threshold={0.12}
+                  stagger={0.06}
+                  staggerFrom="start"
+                >
                   {group.members.map((member) => (
                     <div
                       className={`committee-member${member.photo ? " committee-member--has-photo" : ""}`}
@@ -1025,7 +1231,7 @@ export default function ConferenceSite() {
                       </div>
                     </div>
                   ))}
-                </div>
+                </AnimatedContent>
               </div>
             ))}
           </div>
@@ -1038,12 +1244,20 @@ export default function ConferenceSite() {
           id="gallery"
         >
           <div className="container">
-            <div style={{ marginBottom: 48 }}>
-              <span className="section-eyebrow">Visuals</span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Gallery
-              </h2>
-            </div>
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ marginBottom: 48 }}>
+                <span className="section-eyebrow">Visuals</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Gallery
+                </h2>
+              </div>
+            </AnimatedContent>
             <GallerySection />
           </div>
         </section>
@@ -1051,7 +1265,16 @@ export default function ConferenceSite() {
         {/* ─── Venue & Contact ─── */}
         <section className="section" id="venue">
           <div className="container">
-            <div className="two-col">
+            <AnimatedContent
+              className="two-col"
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.1}
+              staggerFrom="start"
+            >
               <div className="info-card">
                 <span className="section-eyebrow">Venue</span>
                 <h3>Anurag University</h3>
@@ -1075,15 +1298,32 @@ export default function ConferenceSite() {
                     : "Accommodation details will be updated once arrangements are confirmed."}
                 </p>
               </div>
-            </div>
+            </AnimatedContent>
 
-            <div style={{ marginTop: 64, marginBottom: 48 }}>
-              <span className="section-eyebrow">{contact.label}</span>
-              <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                Contact
-              </h2>
-            </div>
-            <div className="two-col">
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ marginTop: 64, marginBottom: 48 }}>
+                <span className="section-eyebrow">{contact.label}</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Contact
+                </h2>
+              </div>
+            </AnimatedContent>
+            <AnimatedContent
+              className="two-col"
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.08}
+              staggerFrom="start"
+            >
               {contact.people.map((person) => (
                 <article className="info-card" key={person.name}>
                   <div style={{ display: "flex", alignItems: "flex-start", gap: 20 }}>
@@ -1113,52 +1353,62 @@ export default function ConferenceSite() {
                   </div>
                 </article>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
       </main>
 
       <footer className="footer">
         <div className="container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <img src={logoHorizontalPath} alt="Anurag University" />
-              <p>
-                <strong>{conference.acronym}</strong>
-                <br />
-                {conference.title}
-                <br />
-                <br />
-                {conference.dates}
-                <br />
-                Organised by {conference.department}
-                <br />
-                Hyderabad, Telangana, India
-                <br />
-                <br />
-                <a href="mailto:icracmsd@gmail.com">icracmsd@gmail.com</a>
-              </p>
+          <AnimatedContent
+            distance={24}
+            duration={0.75}
+            ease="power3.out"
+            blur={2}
+            threshold={0.1}
+            stagger={0.08}
+            staggerFrom="start"
+          >
+            <div className="footer-grid">
+              <div className="footer-brand">
+                <img src={logoHorizontalPath} alt="Anurag University" />
+                <p>
+                  <strong>{conference.acronym}</strong>
+                  <br />
+                  {conference.title}
+                  <br />
+                  <br />
+                  {conference.dates}
+                  <br />
+                  Organised by {conference.department}
+                  <br />
+                  Hyderabad, Telangana, India
+                  <br />
+                  <br />
+                  <a href="mailto:icracmsd@gmail.com">icracmsd@gmail.com</a>
+                </p>
+              </div>
+              <div>
+                <h3>Explore</h3>
+                <a href="#about">About</a>
+                <a href="#programme">Programme</a>
+                <a href="#registration">Registration</a>
+                <a href="#venue">Venue</a>
+              </div>
+              <div>
+                <h3>Participate</h3>
+                <a href="#submission">Submit manuscript</a>
+                <a href="#speakers">Speakers</a>
+                <a href="#contact">Contact</a>
+              </div>
             </div>
-            <div>
-              <h3>Explore</h3>
-              <a href="#about">About</a>
-              <a href="#programme">Programme</a>
-              <a href="#registration">Registration</a>
-              <a href="#venue">Venue</a>
+            <div className="footer-bottom">
+              <span>
+                {conference.acronym} · Organized by {conference.department}
+              </span>
+              <span>18–19 December 2026</span>
             </div>
-            <div>
-              <h3>Participate</h3>
-              <a href="#submission">Submit manuscript</a>
-              <a href="#speakers">Speakers</a>
-              <a href="#contact">Contact</a>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <span>
-              {conference.acronym} · Organized by {conference.department}
-            </span>
-            <span>18–19 December 2026</span>
-          </div>
+          </AnimatedContent>
         </div>
       </footer>
     </div>
