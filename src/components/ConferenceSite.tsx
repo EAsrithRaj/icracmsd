@@ -37,6 +37,7 @@ import { speakers } from "@/data/speakers";
 import PixelCard from "./PixelCard";
 import Counter from "./Counter";
 import AnimatedContent from "./AnimatedContent";
+import MolecularField from "./MolecularField";
 
 const logoSquarePath = "/anurag-university-logo-square.png";
 const logoHorizontalPath = "/anurag-university-logo-horizontal.png";
@@ -390,8 +391,11 @@ function Header() {
 }
 
 function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+
   return (
-    <section className="hero mesh-gradient-bg" id="home">
+    <section className="hero hero-molecular-bg" id="home" ref={heroRef}>
+      <MolecularField containerRef={heroRef} />
       <div className="hero-inner">
         <div className="container reveal">
           <AnimatedContent
