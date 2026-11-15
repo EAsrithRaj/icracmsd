@@ -727,7 +727,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ marginTop: 80, marginBottom: 48 }}>
+              <div style={{ marginBottom: 48 }}>
                 <span className="section-eyebrow">
                   {registrationStatus === "open" ? "Registration open" : "To be announced"}
                 </span>
@@ -822,7 +822,46 @@ export default function ConferenceSite() {
             </AnimatedContent>
           </div>
         </section>
-
+        {/* ─── Dates ─── */}
+        <section className="section" style={{ background: "var(--color-surface-dim)" }} id="dates">
+          <div className="container">
+            <AnimatedContent
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+            >
+              <div style={{ marginBottom: 48 }}>
+                <span className="section-eyebrow">Key Milestones</span>
+                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                  Important Dates
+                </h2>
+              </div>
+            </AnimatedContent>
+            <AnimatedContent
+              className="dates-grid"
+              distance={32}
+              duration={0.75}
+              ease="power3.out"
+              blur={2}
+              threshold={0.12}
+              stagger={0.08}
+              staggerFrom="start"
+            >
+              {dates.confirmed.map((item) => (
+                <article className="date-card" key={item.label}>
+                  <span className="date-card-day">{item.day}</span>
+                  <div className="date-card-meta">
+                    <span>{item.month}</span>
+                    <span>{item.year}</span>
+                  </div>
+                  <h3>{item.label}</h3>
+                </article>
+              ))}
+            </AnimatedContent>
+          </div>
+        </section>
         {/* ─── Call for Papers ─── */}
         <section className="section" id="submission">
           <div className="container">
@@ -1138,47 +1177,6 @@ export default function ConferenceSite() {
           </div>
         </section>
 
-        {/* ─── Dates ─── */}
-        <section className="section" style={{ background: "var(--color-surface-dim)" }} id="dates">
-          <div className="container">
-            <AnimatedContent
-              distance={32}
-              duration={0.75}
-              ease="power3.out"
-              blur={2}
-              threshold={0.12}
-            >
-              <div style={{ marginBottom: 48 }}>
-                <span className="section-eyebrow">Key Milestones</span>
-                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
-                  Important Dates
-                </h2>
-              </div>
-            </AnimatedContent>
-            <AnimatedContent
-              className="dates-grid"
-              distance={32}
-              duration={0.75}
-              ease="power3.out"
-              blur={2}
-              threshold={0.12}
-              stagger={0.08}
-              staggerFrom="start"
-            >
-              {dates.confirmed.map((item) => (
-                <article className="date-card" key={item.label}>
-                  <span className="date-card-day">{item.day}</span>
-                  <div className="date-card-meta">
-                    <span>{item.month}</span>
-                    <span>{item.year}</span>
-                  </div>
-                  <h3>{item.label}</h3>
-                </article>
-              ))}
-            </AnimatedContent>
-          </div>
-        </section>
-
         {/* ─── Committee ─── */}
         <section className="section" id="committees">
           <div className="container">
@@ -1415,6 +1413,27 @@ export default function ConferenceSite() {
           </AnimatedContent>
         </div>
       </footer>
+
+      <div className="developer-credit-bar" aria-label="Developer attribution">
+        <div className="container developer-credit-inner">
+          <span className="developer-credit-text">
+            Designed & Developed by{" "}
+            <span className="developer-name">Asrith Raj</span>
+          </span>
+          <span className="developer-divider" aria-hidden="true">
+            ·
+          </span>
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=asrithraje%40gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="developer-contact-link"
+            aria-label="Send email to Asrith Raj via Gmail"
+          >
+            Get in touch ↗
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

@@ -35,7 +35,7 @@ export const speakers: Speaker[] = [
   {
     name: "Dr. A. V. S. Sainath",
     role: "Chief Scientist and Head of the Safety Cell",
-    organisation: ["Indan Institute of Chemical Technology", "India"],
+    organisation: ["Indian Institute of Chemical Technology", "India"],
     photo: "/speakers/Dr. A. S. S. Sainath .jpg",
   },
   {
@@ -55,5 +55,11 @@ export const speakers: Speaker[] = [
     role: "Chief Scientist",
     organisation: ["IICT, Hyderabad"],
     photo: "/speakers/Dr. K. Suresh Babu .jpg",
+  },
+  {
+    name: "Dr. Koya Prabhakara Rao",
+    role: "Professor",
+    organisation: ["Vignan University, Guntur"],
+    photo: "/speakers/Dr. Koya Prabhakara Rao.jpeg",
   },
 ];

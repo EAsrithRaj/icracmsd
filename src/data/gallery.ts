@@ -31,7 +31,7 @@ export const galleryImages: GalleryImage[] = [
     alt: "",
   },
   {
-    src: "public/gallery/WhatsApp Image 2026-11-04 at 21.58.58.jpeg",
+    src: "/gallery/WhatsApp Image 2026-11-04 at 21.58.58.jpeg",
     alt: "Inviting Dr Srinivas Reddy, Director IICT to be as Chief guest for the conference",
   },
 ];

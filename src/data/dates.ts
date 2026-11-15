@@ -6,11 +6,11 @@ export const dates = {
   timezone: "Asia/Kolkata",
   confirmed: [
     {
-      day: "15",
-      month: "November",
+      day: "05",
+      month: "December",
       year: "2026",
       label: "Last date for submission of manuscript papers",
     },
-    { day: "30", month: "November", year: "2026", label: "Last date for registration" },
+    { day: "12", month: "December", year: "2026", label: "Last date for registration" },
   ],
 };

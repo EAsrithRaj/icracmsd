@@ -31,7 +31,7 @@ export const organizingSecretary: Official = {
 export const convener: Official = {
   name: "Dr. E. Laxminarayana",
   role: "Convener",
-  affiliation: "Professor of Chemistry, Anurag University",
+  affiliation: "Professor & Chairman, BoS in Chemistry, Anurag University",
   email: "icracmsd@gmail.com",
   photo: "/committee/Dr. E. Laxminarayana.jpg",
 };
