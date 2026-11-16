@@ -71,6 +71,11 @@ export const committeeGroups: CommitteeGroup[] = [
         affiliation: "Vice-Chancellor, Anurag University",
         photo: "/committee/Dr. Archana Mantri .jpg",
       },
+      {
+        name: "Prof. Ch. Gopal Reddy",
+        affiliation: "Registrar, Anurag University",
+        photo: "/committee/Prof. Ch. Gopal Reddy.jpg",
+      },
     ],
   },
   {
