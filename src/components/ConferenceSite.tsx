@@ -240,7 +240,7 @@ function Header() {
             <img src={logoSquarePath} alt="Anurag University" className="brand-logo-mobile" />
             <div className="brand-conference">
               <strong>{conference.acronym}</strong>
-              <span>Dept. of Chemistry · Anurag Univ.</span>
+              <span>Department of Chemistry · Anurag University</span>
             </div>
           </a>
           <nav className="desktop-nav" aria-label="Primary navigation">
