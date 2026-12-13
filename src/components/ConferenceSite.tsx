@@ -7,6 +7,7 @@ import {
   Clock3,
   ExternalLink,
   ExternalLink as MapIcon,
+  FileText,
   FlaskConical,
   Layers3,
   Leaf,
@@ -286,6 +287,15 @@ function Header() {
             </a>
             <a
               className="nav-link"
+              href={links.paperPresentationPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="link-paper-presentation-pdf"
+            >
+              Paper Presentation PDF
+            </a>
+            <a
+              className="nav-link"
               href="#submission"
               onClick={(e) => {
                 e.preventDefault();
@@ -368,6 +378,15 @@ function Header() {
             </div>
           ))}
           <a
+            href={links.paperPresentationPdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            data-testid="mobile-link-paper-presentation-pdf"
+          >
+            Paper Presentation PDF
+          </a>
+          <a
             href={links.brochure}
             target="_blank"
             rel="noopener noreferrer"
@@ -419,22 +438,15 @@ function Hero() {
 
             <div className="hero-actions">
               <a
-                className="button-primary"
-                href={links.registration}
+                className="button-primary hero-schedule-cta"
+                href={links.paperPresentationPdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-testid="button-hero-register"
+                data-testid="button-hero-paper-schedule"
               >
-                Register Now
-              </a>
-              <a
-                className="button-secondary"
-                href={links.manuscriptSubmission}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="button-hero-submit"
-              >
-                Submit Manuscript
+                <FileText size={16} aria-hidden="true" />
+                <span>View Paper Presentation Schedule</span>
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
           </AnimatedContent>
@@ -518,22 +530,31 @@ function ProgrammeTimeline({ day }: { day: (typeof programme)[number] }) {
     <AnimatedContent
       key={day.id}
       className="programme-timeline"
-      aria-label={`${day.label} programme`}
-      style={{ maxWidth: 800, margin: "32px auto 0" }}
+      role="tabpanel"
+      aria-label={`${day.label} — ${day.date}`}
+      style={{ maxWidth: 880, margin: "32px auto 0" }}
       distance={24}
       duration={0.65}
       ease="power3.out"
       blur={2}
       threshold={0.12}
-      stagger={0.06}
+      stagger={0.05}
       staggerFrom="start"
     >
       {day.items.map((item, index) => (
-        <article className="programme-row" key={`${item.time}-${item.title}-${index}`}>
+        <article
+          className={`programme-row programme-row--${item.kind}`}
+          key={`${day.id}-${item.time}-${item.title}-${index}`}
+        >
           <time>{item.time}</time>
           <div className="programme-session">
             <span className="programme-dot" aria-hidden="true" />
-            <h3>{item.title}</h3>
+            <div className="programme-content">
+              {item.session && <span className="programme-session-badge">{item.session}</span>}
+              <h3>{item.title}</h3>
+              {item.speaker && <p className="programme-speaker">{item.speaker}</p>}
+              {item.subtitle && <p className="programme-subtitle">{item.subtitle}</p>}
+            </div>
           </div>
         </article>
       ))}
@@ -1417,8 +1438,7 @@ export default function ConferenceSite() {
       <div className="developer-credit-bar" aria-label="Developer attribution">
         <div className="container developer-credit-inner">
           <span className="developer-credit-text">
-            Designed & Developed by{" "}
-            <span className="developer-name">Asrith Raj</span>
+            Designed & Developed by <span className="developer-name">Asrith Raj</span>
           </span>
           <span className="developer-divider" aria-hidden="true">
             ·

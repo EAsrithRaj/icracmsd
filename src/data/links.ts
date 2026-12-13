@@ -9,4 +9,5 @@ export const links = {
   chemistry: "#chemistry",
   venue: "#venue",
   brochure: "/ICRACMSD-2026 Anurag University.pdf",
+  paperPresentationPdf: "/documents/paper-presentation-schedule.pdf",
 };
