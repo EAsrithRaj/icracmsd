@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState, useCallback, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import * as Tabs from "@radix-ui/react-tabs";
 import {
-  ArrowDown,
   ArrowRight,
   CalendarDays,
   ChevronDown,
-  Clock3,
-  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink as MapIcon,
   FileText,
   FlaskConical,
@@ -22,7 +23,6 @@ import {
   Zap,
 } from "lucide-react";
 import { accommodation } from "@/data/accommodation";
-import { announcements } from "@/data/announcements";
 import { committeeGroups } from "@/data/committees";
 import { publication } from "@/data/publication";
 import { conference, programmeOutcomes } from "@/data/conference";
@@ -85,11 +85,6 @@ const groups: Group[] = [
   },
 ];
 
-function goTo(id: string) {
-  if (!id) return;
-  document.querySelector(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 function EmptyState({
   title,
   description,
@@ -110,302 +105,284 @@ function EmptyState({
   );
 }
 
-interface TimeRemaining {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-  isStarted: boolean;
-}
+const conferenceStart = Date.parse(dates.startIso);
+const conferenceEnd = Date.parse(dates.endIso);
 
-const CONFERENCE_START_TIMESTAMP = new Date(dates.startIso).getTime();
-
-function calculateTimeRemaining(targetTimestamp: number): TimeRemaining {
-  const diff = targetTimestamp - Date.now();
-  if (diff <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, isStarted: true };
-  }
-  const totalSeconds = Math.floor(diff / 1000);
-  return {
-    days: Math.floor(totalSeconds / 86400),
-    hours: Math.floor((totalSeconds % 86400) / 3600),
-    minutes: Math.floor((totalSeconds % 3600) / 60),
-    seconds: totalSeconds % 60,
-    isStarted: false,
-  };
-}
-
-function Countdown({ className = "" }: { className?: string }) {
-  const [time, setTime] = useState<TimeRemaining>(() =>
-    calculateTimeRemaining(CONFERENCE_START_TIMESTAMP),
-  );
+function Countdown() {
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    const initial = calculateTimeRemaining(CONFERENCE_START_TIMESTAMP);
-    setTime(initial);
-    if (initial.isStarted) return;
-
+    const initialTime = Date.now();
+    setNow(initialTime);
+    if (initialTime >= conferenceEnd) return;
     const timer = window.setInterval(() => {
-      const updated = calculateTimeRemaining(CONFERENCE_START_TIMESTAMP);
-      setTime(updated);
-      if (updated.isStarted) {
-        window.clearInterval(timer);
-      }
+      const currentTime = Date.now();
+      setNow(currentTime);
+      if (currentTime >= conferenceEnd) window.clearInterval(timer);
     }, 1000);
-
     return () => window.clearInterval(timer);
   }, []);
 
-  if (time.isStarted) {
-    return (
-      <div className={`countdown-panel ${className}`.trim()} aria-label="Conference status">
-        <div className="countdown-started-panel" data-testid="countdown-started">
-          <div className="countdown-started-badge">
-            <span className="countdown-started-dot" />
-            <span>Event in Progress</span>
-          </div>
-          <h3 className="countdown-started-title">ICRACMSD-2026 Has Begun</h3>
-          <p className="countdown-started-subtitle">
-            18–19 December 2026 · Department of Chemistry, Anurag University
-          </p>
-        </div>
-      </div>
-    );
-  }
-
+  const started = now !== null && now >= conferenceStart;
+  const ended = now !== null && now >= conferenceEnd;
+  const remaining = now === null ? null : Math.max(0, Math.floor((conferenceStart - now) / 1000));
   const units = [
-    { label: "Days", value: time.days },
-    { label: "Hours", value: time.hours },
-    { label: "Minutes", value: time.minutes },
-    { label: "Seconds", value: time.seconds },
+    { label: "Days", value: remaining === null ? null : Math.floor(remaining / 86400) },
+    { label: "Hours", value: remaining === null ? null : Math.floor((remaining % 86400) / 3600) },
+    { label: "Minutes", value: remaining === null ? null : Math.floor((remaining % 3600) / 60) },
+    { label: "Seconds", value: remaining === null ? null : remaining % 60 },
   ];
+  const status = ended ? "Conference complete" : "Event in progress";
 
   return (
-    <div className={`countdown-panel ${className}`.trim()} aria-label="Conference countdown">
-      <div className="countdown-grid" aria-live="polite" data-testid="countdown-values">
-        {units.map((unit, i) => (
-          <div className={`time-box ${i === 3 ? "accent" : ""}`} key={unit.label}>
-            <span className="time-value">
-              <Counter
-                value={unit.value}
-                minDigits={2}
-                intro={false}
-                duration={0.5}
-                bounce={0.1}
-                fontSize="inherit"
-                textColor={i === 3 ? "#BF1020" : "#1E2D5C"}
-                motionBlur={false}
-              />
-            </span>
-            <span className="time-label">{unit.label}</span>
-          </div>
-        ))}
+    <div className="countdown-panel">
+      <div className="sr-only" role="status">
+        {started && status}
       </div>
+      {started ? (
+        <div
+          className="countdown-started-panel"
+          data-testid={ended ? "countdown-ended" : "countdown-started"}
+        >
+          <div className="countdown-started-badge">
+            <span className="countdown-started-dot" aria-hidden="true" />
+            {status}
+          </div>
+          <p className="countdown-started-title">
+            {conference.acronym} {ended ? "has concluded" : "has begun"}
+          </p>
+        </div>
+      ) : (
+        <div
+          className="countdown-grid"
+          role="timer"
+          aria-label="Time until the conference"
+          aria-live="off"
+          data-testid="countdown-values"
+        >
+          {units.map((unit, index) => (
+            <div className={`time-box ${index === 3 ? "accent" : ""}`} key={unit.label}>
+              <span className="time-value" aria-hidden="true">
+                {unit.value === null ? (
+                  "–"
+                ) : (
+                  <Counter
+                    value={unit.value}
+                    minDigits={2}
+                    intro={false}
+                    duration={0.5}
+                    bounce={0.1}
+                    fontSize="inherit"
+                    textColor={index === 3 ? "#BF1020" : "#1E2D5C"}
+                    motionBlur={false}
+                  />
+                )}
+              </span>
+              <span className="sr-only">{unit.value ?? "Loading"}</span>
+              <span className="time-label">{unit.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
+const desktopNavigation = [
+  { label: "About", href: "#about" },
+  { label: "Research", href: "#research" },
+  { label: "Speakers", href: "#speakers" },
+  { label: "Programme", href: "#programme" },
+  { label: "Paper Presentation PDF", href: links.paperPresentationPdf, document: true },
+  { label: "Submit", href: "#submission" },
+  { label: "Brochure", href: links.brochure, document: true },
+  { label: "Contact", href: "#contact" },
+];
+
 function Header() {
-  const [open, setOpen] = useState<string | null>(null);
+  const [showDesktopNav, setShowDesktopNav] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
-  const [scrolled, setScrolled] = useState(false);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const choose = (href: string) => {
-    setOpen(null);
-    setMobileOpen(false);
-    setMobileGroup(null);
-    goTo(href);
-  };
+  const rowRef = useRef<HTMLDivElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const registrationRef = useRef<HTMLAnchorElement>(null);
+  const destinationRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const row = rowRef.current;
+    const brand = brandRef.current;
+    const navigation = navRef.current;
+    const registration = registrationRef.current;
+    if (!row || !brand || !navigation || !registration) return;
+
+    const measure = () => {
+      const gap = parseFloat(window.getComputedStyle(row).columnGap);
+      const requiredWidth =
+        brand.scrollWidth + navigation.offsetWidth + registration.offsetWidth + gap * 2 + 4;
+      const fits = row.clientWidth >= requiredWidth;
+      setShowDesktopNav(fits);
+      if (fits) setMobileOpen(false);
+    };
+
+    const observer = new ResizeObserver(measure);
+    [row, brand, navigation, registration].forEach((element) => observer.observe(element));
+    measure();
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <>
-      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-        <div className="container nav-inner">
-          <a
-            className="brand"
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              choose("#home");
-            }}
-            data-testid="link-brand"
-          >
+    <Dialog.Root
+      open={mobileOpen}
+      onOpenChange={(open) => {
+        setMobileOpen(open);
+        if (open) {
+          setMobileGroup(null);
+          destinationRef.current = null;
+        }
+      }}
+    >
+      <header className="site-header">
+        <div className="container nav-inner" ref={rowRef} data-desktop-nav={showDesktopNav}>
+          <a className="brand" href="#home" ref={brandRef} data-testid="link-brand">
             <img src={logoHorizontalPath} alt="Anurag University" className="brand-logo-desktop" />
             <img src={logoSquarePath} alt="Anurag University" className="brand-logo-mobile" />
             <div className="brand-conference">
               <strong>{conference.acronym}</strong>
-              <span>Department of Chemistry · Anurag University</span>
+              <span>{conference.department}</span>
             </div>
           </a>
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            <a
-              className="nav-link"
-              href="#about"
-              onClick={(e) => {
-                e.preventDefault();
-                choose("#about");
-              }}
-            >
-              About
-            </a>
-            <a
-              className="nav-link"
-              href="#research"
-              onClick={(e) => {
-                e.preventDefault();
-                choose("#research");
-              }}
-            >
-              Research
-            </a>
-            <a
-              className="nav-link"
-              href="#speakers"
-              onClick={(e) => {
-                e.preventDefault();
-                choose("#speakers");
-              }}
-            >
-              Speakers
-            </a>
-            <a
-              className="nav-link"
-              href="#programme"
-              onClick={(e) => {
-                e.preventDefault();
-                choose("#programme");
-              }}
-            >
-              Schedule
-            </a>
-            <a
-              className="nav-link"
-              href={links.paperPresentationPdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="link-paper-presentation-pdf"
-            >
-              Paper Presentation PDF
-            </a>
-            <a
-              className="nav-link"
-              href="#submission"
-              onClick={(e) => {
-                e.preventDefault();
-                choose("#submission");
-              }}
-            >
-              Submit
-            </a>
-            <a className="nav-link" href={links.brochure} target="_blank" rel="noopener noreferrer">
-              Brochure
-            </a>
-            <a
-              className="nav-link"
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                choose("#contact");
-              }}
-            >
-              Contact
-            </a>
+          <nav
+            className="desktop-nav"
+            aria-label="Primary navigation"
+            ref={navRef}
+            inert={!showDesktopNav}
+          >
+            {desktopNavigation.map((item) => (
+              <a
+                className="nav-link"
+                href={item.href}
+                key={item.href}
+                target={item.document ? "_blank" : undefined}
+                rel={item.document ? "noopener noreferrer" : undefined}
+                data-testid={
+                  item.href === links.paperPresentationPdf
+                    ? "link-paper-presentation-pdf"
+                    : undefined
+                }
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div className="header-actions">
             <a
-              className="button-primary"
+              className="button-primary header-register"
               href={links.registration}
               target="_blank"
               rel="noopener noreferrer"
+              ref={registrationRef}
               data-testid="link-register"
             >
-              Register now <ArrowRight size={14} />
+              Register <ArrowRight size={14} aria-hidden="true" />
             </a>
-            <button
-              className="mobile-toggle"
-              type="button"
-              aria-label="Menu"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen(!mobileOpen)}
-              data-testid="button-mobile-menu"
-            >
-              {mobileOpen ? <X /> : <Menu />}
-            </button>
+            <Dialog.Trigger asChild>
+              <button
+                className="mobile-toggle"
+                type="button"
+                aria-label="Menu"
+                data-testid="button-mobile-menu"
+              >
+                <Menu aria-hidden="true" />
+              </button>
+            </Dialog.Trigger>
           </div>
         </div>
       </header>
-      {mobileOpen && (
-        <div
+
+      <Dialog.Portal>
+        <Dialog.Overlay className="mobile-nav-overlay" />
+        <Dialog.Content
           className="mobile-panel"
-          ref={panelRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            const destination = destinationRef.current;
+            destinationRef.current = null;
+            if (destination) {
+              event.preventDefault();
+              document.getElementById(destination)?.focus({ preventScroll: true });
+            } else if (showDesktopNav) {
+              event.preventDefault();
+              navRef.current?.querySelector("a")?.focus();
+            }
+          }}
         >
-          {groups.map((group) => (
-            <div className="mobile-group" key={group.label}>
-              <button
-                type="button"
-                aria-expanded={mobileGroup === group.label}
-                onClick={() => setMobileGroup(mobileGroup === group.label ? null : group.label)}
-              >
-                {group.label}
-                <ChevronDown />
+          <div className="mobile-panel-heading">
+            <Dialog.Title>Conference navigation</Dialog.Title>
+            <Dialog.Close asChild>
+              <button className="mobile-toggle" type="button" aria-label="Close menu">
+                <X aria-hidden="true" />
               </button>
-              {mobileGroup === group.label && (
-                <div className="mobile-subnav">
-                  {group.items.map((item) => (
-                    <a
-                      href={item.href}
-                      key={item.href + item.label}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        choose(item.href);
-                      }}
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-          <a
-            href={links.paperPresentationPdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
-            data-testid="mobile-link-paper-presentation-pdf"
-          >
-            Paper Presentation PDF
-          </a>
-          <a
-            href={links.brochure}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
-          >
-            Brochure
-          </a>
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              choose("#contact");
-            }}
-          >
-            Contact
-          </a>
-        </div>
-      )}
-    </>
+            </Dialog.Close>
+          </div>
+          <nav aria-label="Mobile navigation" className="mobile-panel-links">
+            {groups.map((group) => (
+              <div className="mobile-group" key={group.label}>
+                <button
+                  type="button"
+                  aria-expanded={mobileGroup === group.label}
+                  onClick={() => setMobileGroup(mobileGroup === group.label ? null : group.label)}
+                >
+                  {group.label}
+                  <ChevronDown size={18} aria-hidden="true" />
+                </button>
+                {mobileGroup === group.label && (
+                  <div className="mobile-subnav">
+                    {group.items.map((item) => (
+                      <Dialog.Close asChild key={item.href}>
+                        <a
+                          href={item.href}
+                          onClick={() => {
+                            destinationRef.current = item.href.slice(1);
+                          }}
+                        >
+                          {item.label}
+                        </a>
+                      </Dialog.Close>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            <Dialog.Close asChild>
+              <a
+                href={links.paperPresentationPdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="mobile-link-paper-presentation-pdf"
+              >
+                Paper Presentation PDF
+              </a>
+            </Dialog.Close>
+            <Dialog.Close asChild>
+              <a href={links.brochure} target="_blank" rel="noopener noreferrer">
+                Brochure
+              </a>
+            </Dialog.Close>
+            <Dialog.Close asChild>
+              <a
+                href="#contact"
+                onClick={() => {
+                  destinationRef.current = "contact";
+                }}
+              >
+                Contact
+              </a>
+            </Dialog.Close>
+          </nav>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
@@ -413,7 +390,7 @@ function Hero() {
   const heroRef = useRef<HTMLElement>(null);
 
   return (
-    <section className="hero hero-molecular-bg" id="home" ref={heroRef}>
+    <section className="hero hero-molecular-bg" id="home" tabIndex={-1} ref={heroRef}>
       <MolecularField containerRef={heroRef} />
       <div className="hero-inner">
         <div className="container reveal">
@@ -428,13 +405,17 @@ function Hero() {
             <h1 className="text-display-xl hero-title">
               ICRACMSD<span>-2026</span>
             </h1>
-            <p className="hero-formal-title">
-              International Conference on Recent Advances in Chemical Science, Materials for
-              Sustainable Development
-            </p>
+            <p className="hero-formal-title">{conference.title}</p>
             <p className="hero-department">Organized by {conference.department}</p>
 
-            <Countdown className="countdown-panel--hero" />
+            <div className="hero-details">
+              <span>
+                <CalendarDays size={18} aria-hidden="true" /> {conference.dates}
+              </span>
+              <span>
+                <MapPin size={18} aria-hidden="true" /> Anurag University, Hyderabad
+              </span>
+            </div>
 
             <div className="hero-actions">
               <a
@@ -445,10 +426,12 @@ function Hero() {
                 data-testid="button-hero-paper-schedule"
               >
                 <FileText size={16} aria-hidden="true" />
-                <span>View Paper Presentation Schedule</span>
+                <span>Paper Presentation PDF</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
+
+            <Countdown />
           </AnimatedContent>
 
           <AnimatedContent
@@ -460,14 +443,6 @@ function Hero() {
             staggerFrom="start"
             className="summary-strip"
           >
-            <div className="summary-item accent">
-              <span className="summary-label">Conference Dates</span>
-              <span className="summary-val">{conference.dates}</span>
-            </div>
-            <div className="summary-item">
-              <span className="summary-label">Summit Venue</span>
-              <span className="summary-val">Anurag University, Hyderabad</span>
-            </div>
             <div className="summary-item accent">
               <span className="summary-label">Indexed Publications</span>
               <span className="summary-val">WoS & Scopus Journals</span>
@@ -514,9 +489,6 @@ function SafeLink({
         if (!available) {
           event.preventDefault();
           setNotice(true);
-        } else if (href.startsWith("#")) {
-          event.preventDefault();
-          goTo(href);
         }
       }}
     >
@@ -530,9 +502,6 @@ function ProgrammeTimeline({ day }: { day: (typeof programme)[number] }) {
     <AnimatedContent
       key={day.id}
       className="programme-timeline"
-      role="tabpanel"
-      aria-label={`${day.label} — ${day.date}`}
-      style={{ maxWidth: 880, margin: "32px auto 0" }}
       distance={24}
       duration={0.65}
       ease="power3.out"
@@ -565,57 +534,74 @@ function ProgrammeTimeline({ day }: { day: (typeof programme)[number] }) {
 function GalleryLightbox({
   images,
   initialIndex,
-  onClose,
+  restoreFocus,
 }: {
   images: typeof galleryImages;
   initialIndex: number;
-  onClose: () => void;
+  restoreFocus: () => void;
 }) {
   const [index, setIndex] = useState(initialIndex);
-  const image = images[index];
+  const image = images[index]!;
   const total = images.length;
-  const goPrev = useCallback(() => setIndex((i) => (i - 1 + total) % total), [total]);
-  const goNext = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") goPrev();
-      if (e.key === "ArrowRight") goNext();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose, goPrev, goNext]);
-  if (!image) return null;
+  const step = (offset: number) => setIndex((current) => (current + offset + total) % total);
+
   return (
-    <div className="lightbox-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
-        <button className="lightbox-close" onClick={onClose} aria-label="Close lightbox">
-          <X size={20} />
-        </button>
-        <button className="lightbox-prev" onClick={goPrev} aria-label="Previous image">
-          ‹
-        </button>
+    <Dialog.Portal>
+      <Dialog.Overlay className="lightbox-backdrop" />
+      <Dialog.Content
+        className="lightbox-inner"
+        aria-describedby={undefined}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          restoreFocus();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            step(event.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}
+      >
+        <Dialog.Title className="sr-only">Conference gallery</Dialog.Title>
+        <Dialog.Close asChild>
+          <button className="lightbox-close" type="button" aria-label="Close lightbox">
+            <X size={20} aria-hidden="true" />
+          </button>
+        </Dialog.Close>
         <img src={image.src} alt={image.alt} className="lightbox-image" />
-        <button className="lightbox-next" onClick={goNext} aria-label="Next image">
-          ›
-        </button>
-        <div className="lightbox-footer">
-          <span className="lightbox-counter">
-            {index + 1} / {total}
-          </span>
-          {image.caption && <span className="lightbox-caption">{image.caption}</span>}
+        <div className="lightbox-controls">
+          <button
+            className="lightbox-prev"
+            type="button"
+            onClick={() => step(-1)}
+            aria-label="Previous image"
+          >
+            <ChevronLeft size={22} aria-hidden="true" />
+          </button>
+          <div className="lightbox-footer">
+            <span className="lightbox-counter" aria-live="polite">
+              {index + 1} / {total}
+            </span>
+            {image.caption && <span className="lightbox-caption">{image.caption}</span>}
+          </div>
+          <button
+            className="lightbox-next"
+            type="button"
+            onClick={() => step(1)}
+            aria-label="Next image"
+          >
+            <ChevronRight size={22} aria-hidden="true" />
+          </button>
         </div>
-      </div>
-    </div>
+      </Dialog.Content>
+    </Dialog.Portal>
   );
 }
 
 function GallerySection() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const thumbnailRef = useRef<HTMLButtonElement>(null);
+
   if (!galleryImages.length)
     return (
       <EmptyState
@@ -625,7 +611,12 @@ function GallerySection() {
       />
     );
   return (
-    <>
+    <Dialog.Root
+      open={lightboxIndex !== null}
+      onOpenChange={(open) => {
+        if (!open) setLightboxIndex(null);
+      }}
+    >
       <AnimatedContent
         className="gallery-grid"
         distance={32}
@@ -640,10 +631,21 @@ function GallerySection() {
           <button
             key={image.src}
             className="gallery-thumb"
-            onClick={() => setLightboxIndex(index)}
+            data-fit={image.thumbnailFit}
+            type="button"
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              thumbnailRef.current = event.currentTarget;
+              setLightboxIndex(index);
+            }}
             aria-label={image.alt || `Gallery image ${index + 1}`}
           >
-            <img src={image.src} alt={image.alt} />
+            <img
+              src={image.src}
+              alt={image.alt}
+              loading="lazy"
+              style={{ objectPosition: image.thumbnailPosition }}
+            />
           </button>
         ))}
       </AnimatedContent>
@@ -651,17 +653,14 @@ function GallerySection() {
         <GalleryLightbox
           images={galleryImages}
           initialIndex={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
+          restoreFocus={() => thumbnailRef.current?.focus({ preventScroll: true })}
         />
       )}
-    </>
+    </Dialog.Root>
   );
 }
 
 export default function ConferenceSite() {
-  const [activeDay, setActiveDay] = useState(programme[0]!.id);
-  const selectedDay = programme.find((day) => day.id === activeDay) ?? programme[0]!;
-
   return (
     <div className="site-shell">
       <Header />
@@ -672,6 +671,7 @@ export default function ConferenceSite() {
           className="section"
           style={{ background: "var(--color-surface-dim)" }}
           id="speakers"
+          tabIndex={-1}
         >
           <div className="container">
             <AnimatedContent
@@ -681,7 +681,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ textAlign: "center", marginBottom: 64 }}>
+              <div className="section-heading section-heading--centered">
                 <span className="section-eyebrow">Distinguished Assembly</span>
                 <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
                   Keynote & Invited Speakers
@@ -699,7 +699,7 @@ export default function ConferenceSite() {
                 stagger={0.08}
                 staggerFrom="start"
               >
-                {speakers.map((speaker, index) => (
+                {speakers.map((speaker) => (
                   <article className="speaker-card" key={speaker.name}>
                     <div className="speaker-portrait">
                       {speaker.photo ? (
@@ -714,13 +714,15 @@ export default function ConferenceSite() {
                         </span>
                       )}
                     </div>
-                    <h3>{speaker.name}</h3>
-                    {speaker.role && <p className="speaker-role">{speaker.role}</p>}
-                    {speaker.organisation.map((line) => (
-                      <p className="speaker-org" key={line}>
-                        {line}
-                      </p>
-                    ))}
+                    <div className="speaker-details">
+                      <h3>{speaker.name}</h3>
+                      {speaker.role && <p className="speaker-role">{speaker.role}</p>}
+                      {speaker.organisation.map((line) => (
+                        <p className="speaker-org" key={line}>
+                          {line}
+                        </p>
+                      ))}
+                    </div>
                   </article>
                 ))}
               </AnimatedContent>
@@ -739,6 +741,7 @@ export default function ConferenceSite() {
           className="section"
           style={{ background: "var(--color-surface-dim)" }}
           id="registration"
+          tabIndex={-1}
         >
           <div className="container">
             <AnimatedContent
@@ -748,7 +751,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ marginBottom: 48 }}>
+              <div className="section-heading">
                 <span className="section-eyebrow">
                   {registrationStatus === "open" ? "Registration open" : "To be announced"}
                 </span>
@@ -784,24 +787,15 @@ export default function ConferenceSite() {
                   opacity={0.55}
                   fade={0.7}
                   trigger="hover"
-                  radius={20}
+                  radius={16}
+                  noFocus
                   clickPulse={false}
                   intro={true}
                 >
-                  <article
-                    className="registration-card"
-                    style={{
-                      minHeight: 300,
-                      display: "flex",
-                      flexDirection: "column",
-                      padding: 32,
-                    }}
-                  >
+                  <article className="registration-card">
                     <div>
-                      <h3 style={{ fontSize: 24, marginBottom: 8 }}>{item.audience}</h3>
-                      <p
-                        style={{ color: "var(--color-text-muted)", fontSize: 14, marginBottom: 32 }}
-                      >
+                      <h3>{item.audience}</h3>
+                      <p className="registration-audience">
                         {item.audience === "Research Scholars"
                           ? "For research scholars and student researchers."
                           : item.audience === "Faculty"
@@ -811,27 +805,14 @@ export default function ConferenceSite() {
                               : "For industry participants and professionals."}
                       </p>
                     </div>
-                    <strong
-                      style={{
-                        fontSize: 40,
-                        marginTop: "auto",
-                        marginBottom: 24,
-                        display: "block",
-                      }}
-                    >
+                    <strong>
                       {item.fee}
-                      <span
-                        className="registration-fee-label"
-                        style={{ fontSize: 12, display: "block", marginTop: 4 }}
-                      >
-                        Registration fee
-                      </span>
+                      <span className="registration-fee-label">Registration fee</span>
                     </strong>
                     <div className="registration-cta">
                       <SafeLink
                         href={links.registration}
                         className="button-primary"
-                        style={{ width: "100%", justifyContent: "center" }}
                         onUnavailable="Registration link to be announced"
                       >
                         Register
@@ -844,7 +825,12 @@ export default function ConferenceSite() {
           </div>
         </section>
         {/* ─── Dates ─── */}
-        <section className="section" style={{ background: "var(--color-surface-dim)" }} id="dates">
+        <section
+          className="section"
+          style={{ background: "var(--color-surface-dim)" }}
+          id="dates"
+          tabIndex={-1}
+        >
           <div className="container">
             <AnimatedContent
               distance={32}
@@ -853,7 +839,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ marginBottom: 48 }}>
+              <div className="section-heading section-heading--centered">
                 <span className="section-eyebrow">Key Milestones</span>
                 <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
                   Important Dates
@@ -884,7 +870,7 @@ export default function ConferenceSite() {
           </div>
         </section>
         {/* ─── Call for Papers ─── */}
-        <section className="section" id="submission">
+        <section className="section" id="submission" tabIndex={-1}>
           <div className="container">
             <AnimatedContent
               distance={32}
@@ -909,11 +895,19 @@ export default function ConferenceSite() {
                       <Layers3 size={15} /> Poster presentation
                     </span>
                   </div>
-                  <p style={{ fontWeight: 600, fontStyle: "italic", color: "#ffffffff" }}>
-                    <br></br>*Authors are required to pay an Article Processing Charge (APC) of INR
-                    15,000/- for JoPC and INR 12,000/- for AJC upon acceptance of their manuscript
-                    for publication.
-                  </p>
+                  <div className="publication-fees">
+                    <p>Article processing charges apply upon acceptance for publication.</p>
+                    <dl>
+                      <div>
+                        <dt>JoPC</dt>
+                        <dd>INR 15,000</dd>
+                      </div>
+                      <div>
+                        <dt>AJC</dt>
+                        <dd>INR 12,000</dd>
+                      </div>
+                    </dl>
+                  </div>
                 </div>
                 <div className="submission-actions">
                   <SafeLink
@@ -936,7 +930,7 @@ export default function ConferenceSite() {
                     className="button-secondary"
                     onUnavailable="Abstract template to be announced"
                   >
-                    Author Guidelines— AJC
+                    Author Guidelines — AJC
                   </SafeLink>
                 </div>
               </div>
@@ -950,7 +944,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ marginTop: 50, marginBottom: 30 }}>
+              <div id="publication" tabIndex={-1} className="publication-heading section-heading">
                 <span className="section-eyebrow">{publication.title}</span>
                 <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
                   Indexed Publications
@@ -980,7 +974,7 @@ export default function ConferenceSite() {
         </section>
 
         {/* ─── About ─── */}
-        <section className="section" id="about">
+        <section className="section" id="about" tabIndex={-1}>
           <div className="container">
             <AnimatedContent
               className="about-grid"
@@ -1060,7 +1054,12 @@ export default function ConferenceSite() {
         </section>
 
         {/* ─── Focus ─── */}
-        <section className="section" style={{ background: "var(--color-surface-dim)" }} id="focus">
+        <section
+          className="section"
+          style={{ background: "var(--color-surface-dim)" }}
+          id="focus"
+          tabIndex={-1}
+        >
           <div className="container">
             <AnimatedContent
               distance={32}
@@ -1069,7 +1068,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ textAlign: "center", marginBottom: 64 }}>
+              <div className="section-heading section-heading--centered">
                 <span className="section-eyebrow">Strategic Directives</span>
                 <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
                   Conference Focus & Objectives
@@ -1100,7 +1099,6 @@ export default function ConferenceSite() {
                     <h3 className="focus-card-title">{outcome.title}</h3>
                     {outcome.description && <p>{outcome.description}</p>}
                   </div>
-                  <div className="focus-card-footer">Explore Directive →</div>
                 </div>
               ))}
             </AnimatedContent>
@@ -1108,7 +1106,7 @@ export default function ConferenceSite() {
         </section>
 
         {/* ─── Research ─── */}
-        <section className="section" id="research">
+        <section className="section" id="research" tabIndex={-1}>
           <div className="container">
             <AnimatedContent
               distance={32}
@@ -1117,23 +1115,14 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  alignItems: "flex-end",
-                  marginBottom: 64,
-                  gap: 24,
-                }}
-              >
+              <div className="section-heading research-heading">
                 <div>
                   <span className="section-eyebrow">Scientific Taxonomy</span>
                   <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
                     Conference Research Disciplines
                   </h2>
                 </div>
-                <p style={{ maxWidth: 400, color: "var(--color-text-muted)" }}>
+                <p>
                   The symposium invites original theoretical and applied contributions covering
                   these research domains.
                 </p>
@@ -1163,7 +1152,7 @@ export default function ConferenceSite() {
         </section>
 
         {/* ─── Programme ─── */}
-        <section className="section" id="programme">
+        <section className="section" id="programme" tabIndex={-1}>
           <div className="container">
             <AnimatedContent
               distance={32}
@@ -1172,34 +1161,41 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ textAlign: "center", marginBottom: 48 }}>
+              <div className="section-heading section-heading--centered">
                 <span className="section-eyebrow">Conference Timeline</span>
-                <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
+                <h2 className="text-headline-lg" id="programme-title">
                   Scientific Programme Schedule
                 </h2>
-              </div>
-              <div className="programme-tabs" role="tablist" style={{ justifyContent: "center" }}>
-                {programme.map((day) => (
-                  <button
-                    key={day.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeDay === day.id}
-                    className={activeDay === day.id ? "is-active" : ""}
-                    onClick={() => setActiveDay(day.id)}
-                  >
-                    <span>{day.label}</span>
-                    <strong>{day.date}</strong>
-                  </button>
-                ))}
+                <a
+                  className="programme-document"
+                  href={links.paperPresentationPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FileText size={16} aria-hidden="true" /> Paper Presentation PDF
+                </a>
               </div>
             </AnimatedContent>
-            <ProgrammeTimeline day={selectedDay} />
+            <Tabs.Root defaultValue={programme[0]!.id}>
+              <Tabs.List className="programme-tabs" aria-labelledby="programme-title">
+                {programme.map((day) => (
+                  <Tabs.Trigger key={day.id} value={day.id}>
+                    <span>{day.label}</span>
+                    <strong>{day.date}</strong>
+                  </Tabs.Trigger>
+                ))}
+              </Tabs.List>
+              {programme.map((day) => (
+                <Tabs.Content key={day.id} value={day.id} className="programme-day">
+                  <ProgrammeTimeline day={day} />
+                </Tabs.Content>
+              ))}
+            </Tabs.Root>
           </div>
         </section>
 
         {/* ─── Committee ─── */}
-        <section className="section" id="committees">
+        <section className="section" id="committees" tabIndex={-1}>
           <div className="container">
             <AnimatedContent
               distance={32}
@@ -1208,7 +1204,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ marginBottom: 48 }}>
+              <div className="section-heading">
                 <span className="section-eyebrow">Organization</span>
                 <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
                   Committee
@@ -1265,6 +1261,7 @@ export default function ConferenceSite() {
           className="section"
           style={{ background: "var(--color-surface-dim)" }}
           id="gallery"
+          tabIndex={-1}
         >
           <div className="container">
             <AnimatedContent
@@ -1274,7 +1271,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ marginBottom: 48 }}>
+              <div className="section-heading">
                 <span className="section-eyebrow">Visuals</span>
                 <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
                   Gallery
@@ -1286,7 +1283,7 @@ export default function ConferenceSite() {
         </section>
 
         {/* ─── Venue & Contact ─── */}
-        <section className="section" id="venue">
+        <section className="section" id="venue" tabIndex={-1}>
           <div className="container">
             <AnimatedContent
               className="two-col"
@@ -1312,7 +1309,7 @@ export default function ConferenceSite() {
                 </a>
               </div>
 
-              <div className="info-card">
+              <div className="info-card" id="accommodation" tabIndex={-1}>
                 <span className="section-eyebrow">Accommodation</span>
                 <h3>Stay Options</h3>
                 <p>
@@ -1330,7 +1327,7 @@ export default function ConferenceSite() {
               blur={2}
               threshold={0.12}
             >
-              <div style={{ marginTop: 64, marginBottom: 48 }}>
+              <div id="contact" tabIndex={-1} className="contact-heading section-heading">
                 <span className="section-eyebrow">{contact.label}</span>
                 <h2 className="text-headline-lg" style={{ color: "var(--color-text-primary)" }}>
                   Contact
@@ -1349,12 +1346,9 @@ export default function ConferenceSite() {
             >
               {contact.people.map((person) => (
                 <article className="info-card" key={person.name}>
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: 20 }}>
+                  <div className="contact-card-content">
                     {person.photo && (
-                      <div
-                        className="committee-photo"
-                        style={{ width: 80, height: 80, borderRadius: "var(--radius-lg)" }}
-                      >
+                      <div className="committee-photo">
                         <img src={person.photo} alt={person.name} loading="lazy" />
                       </div>
                     )}
@@ -1399,17 +1393,15 @@ export default function ConferenceSite() {
                   <strong>{conference.acronym}</strong>
                   <br />
                   {conference.title}
-                  <br />
-                  <br />
+                </p>
+                <p>
                   {conference.dates}
                   <br />
                   Organised by {conference.department}
                   <br />
                   Hyderabad, Telangana, India
-                  <br />
-                  <br />
-                  <a href="mailto:icracmsd@gmail.com">icracmsd@gmail.com</a>
                 </p>
+                <a href="mailto:icracmsd@gmail.com">icracmsd@gmail.com</a>
               </div>
               <div>
                 <h3>Explore</h3>

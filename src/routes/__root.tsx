@@ -1,3 +1,4 @@
+import { conference } from "@/data/conference";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -81,15 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "ICRACMSD-2026 | Anurag University" },
       {
         name: "description",
-        content:
-          "International Conference on Recent Advances in Chemical Science, Materials for Sustainability and Drug Discovery.",
+        content: `${conference.title}.`,
       },
       { name: "author", content: "Anurag University" },
       { property: "og:title", content: "ICRACMSD-2026 | Anurag University" },
       {
         property: "og:description",
-        content:
-          "International Conference on Recent Advances in Chemical Science, Materials for Sustainability and Drug Discovery.",
+        content: `${conference.title}.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

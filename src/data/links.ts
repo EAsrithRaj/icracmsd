@@ -3,7 +3,7 @@ export const links = {
   register: "https://forms.gle/zR4uTobiaUTCcjsk7",
   manuscriptSubmission: "https://forms.gle/iTyY1YVZMc9GLCzm7",
   submit: "https://forms.gle/iTyY1YVZMc9GLCzm7",
-  abstractTemplateJoPC: "https://journals.stmjournals.com/ifa/JOPC/#-for",
+  abstractTemplateJoPC: "https://journals.stmjournals.com/ifa/JOPC/",
   abstractTemplateAJC: "https://asianpubs.org/index.php/ajchem/writing-Articles",
   university: "#university",
   chemistry: "#chemistry",

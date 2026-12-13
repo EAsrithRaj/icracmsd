@@ -2,6 +2,8 @@ export type GalleryImage = {
   src: string;
   alt: string;
   caption?: string;
+  thumbnailFit?: "contain";
+  thumbnailPosition?: string;
 };
 
 /**
@@ -17,6 +19,7 @@ export const galleryImages: GalleryImage[] = [
   {
     src: "/gallery/gallery-2.jpg",
     alt: "Conference planning and organizing meeting with committee members",
+    thumbnailFit: "contain",
   },
   {
     src: "/gallery/gallery-3.jpg",
@@ -28,10 +31,12 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     src: "/gallery/gallery-5.jpg",
-    alt: "",
+    alt: "Group photo in a lecture room",
+    thumbnailFit: "contain",
   },
   {
     src: "/gallery/WhatsApp Image 2026-11-04 at 21.58.58.jpeg",
     alt: "Inviting Dr Srinivas Reddy, Director IICT to be as Chief guest for the conference",
+    thumbnailPosition: "50% 37%",
   },
 ];
